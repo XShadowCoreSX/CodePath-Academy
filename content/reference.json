@@ -1,0 +1,475 @@
+{
+  "schemaVersion": 1,
+  "sheets": [
+    {
+      "id": "csharp",
+      "icon": "C#",
+      "title": {
+        "ru": "Шпаргалка C#",
+        "uk": "Шпаргалка C#"
+      },
+      "sections": [
+        {
+          "title": {
+            "ru": "Типы и переменные",
+            "uk": "Типи та змінні"
+          },
+          "items": [
+            {
+              "title": "Базовые типы",
+              "text": "int, long, double, decimal, bool, char, string. var выводит тип на этапе компиляции. Интерполяция: $\"x={x:F2}\"."
+            },
+            {
+              "title": "Массивы и коллекции",
+              "text": "int[] a = new int[5]; List<T>, Dictionary<K,V>, HashSet<T>, Queue<T>, Stack<T>; LINQ: Where, Select, OrderBy, GroupBy, Sum."
+            },
+            {
+              "title": "Классы и интерфейсы",
+              "text": "class, record, interface, enum; модификаторы public/private/protected/internal; свойства { get; set; }, наследование через :, override/virtual/abstract."
+            }
+          ]
+        },
+        {
+          "title": {
+            "ru": "Управление",
+            "uk": "Керування"
+          },
+          "items": [
+            {
+              "title": "Условия и циклы",
+              "text": "if/else, switch-expression, for, foreach, while, do-while; break/continue; using для IDisposable."
+            },
+            {
+              "title": "Исключения",
+              "text": "try/catch/finally, throw, конкретные типы (ArgumentException, InvalidOperationException); using var stream = File.OpenRead(path);"
+            },
+            {
+              "title": "Асинхронность",
+              "text": "async Task<T>, await, Task.WhenAll, CancellationToken; не блокируйте поток через .Result/.Wait()."
+            }
+          ]
+        },
+        {
+          "title": {
+            "ru": "Полезные команды",
+            "uk": "Корисні команди"
+          },
+          "items": [
+            {
+              "title": "dotnet CLI",
+              "text": "dotnet new console -n App; dotnet run; dotnet build; dotnet test; dotnet publish -c Release -r win-x64 --self-contained."
+            },
+            {
+              "title": "Файлы и JSON",
+              "text": "File.ReadAllText(path), JsonSerializer.Serialize(obj, new JsonSerializerOptions { WriteIndented = true }), Path.Combine, Directory.CreateDirectory."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cpp",
+      "icon": "C++",
+      "title": {
+        "ru": "Шпаргалка C++",
+        "uk": "Шпаргалка C++"
+      },
+      "sections": [
+        {
+          "title": {
+            "ru": "Типы и память",
+            "uk": "Типи й пам’ять"
+          },
+          "items": [
+            {
+              "title": "Базовые типы",
+              "text": "int, long long, double, bool, char, std::string, std::vector<T>, std::array<T,N>, std::map, std::unordered_map, std::set."
+            },
+            {
+              "title": "Умные указатели",
+              "text": "std::unique_ptr<T> (единоличное владение), std::shared_ptr<T> (разделяемое), std::weak_ptr; создание: std::make_unique<T>(...). Избегайте new/delete."
+            }
+          ]
+        },
+        {
+          "title": {
+            "ru": "Современный C++",
+            "uk": "Сучасний C++"
+          },
+          "items": [
+            {
+              "title": "Функции и ссылки",
+              "text": "const T& для чтения без копии, T&& и std::move, лямбды [&](int x){ return x*2; }, auto, structured bindings auto [k, v]."
+            },
+            {
+              "title": "Классы",
+              "text": "class/struct, конструкторы и инициализация полей, override/final, virtual, = default, = delete, Rule of Zero."
+            },
+            {
+              "title": "STL и алгоритмы",
+              "text": "std::sort, std::find, std::count_if, std::accumulate, std::transform; range-for for (const auto& x : v)."
+            }
+          ]
+        },
+        {
+          "title": {
+            "ru": "Сборка",
+            "uk": "Збирання"
+          },
+          "items": [
+            {
+              "title": "Компиляторы",
+              "text": "g++ -std=c++17 -O2 -Wall -Wextra main.cpp -o app; clang++ аналогично. CMake: cmake -S . -B build && cmake --build build."
+            },
+            {
+              "title": "Ошибки",
+              "text": "Читайте первую ошибку компилятора; включайте <iostream>, <vector>, <string>, <algorithm>, <map>, <set>, <fstream>."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "java",
+      "icon": "J",
+      "title": {
+        "ru": "Шпаргалка Java",
+        "uk": "Шпаргалка Java"
+      },
+      "sections": [
+        {
+          "title": {
+            "ru": "Основы",
+            "uk": "Основи"
+          },
+          "items": [
+            {
+              "title": "Типы",
+              "text": "byte, short, int, long, float, double, char, boolean; обёртки Integer, Double; String неизменяема, сравнение через equals."
+            },
+            {
+              "title": "Классы",
+              "text": "class, interface, abstract, record, enum; конструкторы, this, super, @Override; модификаторы public/private/protected; final."
+            }
+          ]
+        },
+        {
+          "title": {
+            "ru": "Коллекции и Stream",
+            "uk": "Колекції та Stream"
+          },
+          "items": [
+            {
+              "title": "Коллекции",
+              "text": "List/ArrayList, Set/HashSet, Map/HashMap/LinkedHashMap, Deque/ArrayDeque; generics List<String>; итерация for-each."
+            },
+            {
+              "title": "Stream API",
+              "text": "list.stream().filter(x -> x > 0).map(String::valueOf).toList(); mapToInt(...).sum(); Collectors.groupingBy(...)."
+            }
+          ]
+        },
+        {
+          "title": {
+            "ru": "Инструменты",
+            "uk": "Інструменти"
+          },
+          "items": [
+            {
+              "title": "JDK",
+              "text": "javac Main.java; java Main; javac -d out src/*.java. Один public-класс на файл с тем же именем."
+            },
+            {
+              "title": "Исключения и потоки",
+              "text": "try/catch/finally, try-with-resources; checked IOException; Thread, ExecutorService, CompletableFuture."
+            },
+            {
+              "title": "Сборка",
+              "text": "Maven: mvn test, mvn package. Gradle: gradle test, gradle build. JUnit 5: @Test, assertEquals, assertThrows."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "javascript",
+      "icon": "JS",
+      "title": {
+        "ru": "Шпаргалка JavaScript и Node.js",
+        "uk": "Шпаргалка JavaScript і Node.js"
+      },
+      "sections": [
+        {
+          "title": {
+            "ru": "Основы",
+            "uk": "Основи"
+          },
+          "items": [
+            {
+              "title": "Переменные и типы",
+              "text": "const/let, number, bigint, string, boolean, null, undefined, symbol, object; строгое сравнение ===; шаблонные строки `x=${x}`."
+            },
+            {
+              "title": "Функции",
+              "text": "function, const f = (x) => x * 2, параметры по умолчанию, rest ...args, spread ..., замыкания, деструктуризация."
+            },
+            {
+              "title": "Массивы",
+              "text": "map, filter, reduce, find, some, every, sort((a,b) => a-b) (мутирует!), toSorted, includes, flat, flatMap."
+            }
+          ]
+        },
+        {
+          "title": {
+            "ru": "Асинхронность",
+            "uk": "Асинхронність"
+          },
+          "items": [
+            {
+              "title": "Event loop",
+              "text": "Синхронный код → микрозадачи (Promise.then, queueMicrotask) → макрозадачи (setTimeout, I/O)."
+            },
+            {
+              "title": "Промисы",
+              "text": "Promise.all (все или ошибка), allSettled, race, any; async/await + try/catch; не забывайте await."
+            },
+            {
+              "title": "Map / Set",
+              "text": "new Map([[k, v]]), get/set/has/delete/size; new Set(arr) убирает дубликаты; WeakMap для слабых ссылок."
+            }
+          ]
+        },
+        {
+          "title": {
+            "ru": "Node.js",
+            "uk": "Node.js"
+          },
+          "items": [
+            {
+              "title": "Модули",
+              "text": "require/module.exports (CommonJS) или import/export при \"type\": \"module\"; fs, path, http, os, crypto, stream."
+            },
+            {
+              "title": "Файлы и HTTP",
+              "text": "fs.readFileSync(path, \"utf8\"), fs.promises.readFile; http.createServer((req,res) => {...}); fetch(url, { signal: controller.signal })."
+            },
+            {
+              "title": "npm",
+              "text": "npm init -y; npm install pkg; npm install -D pkg; npm run script; package-lock.json фиксирует версии; npm audit."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python",
+      "icon": "Py",
+      "title": {
+        "ru": "Шпаргалка Python",
+        "uk": "Шпаргалка Python"
+      },
+      "sections": [
+        {
+          "title": {
+            "ru": "Основы",
+            "uk": "Основи"
+          },
+          "items": [
+            {
+              "title": "Типы",
+              "text": "int, float, str, bool, None; list (изменяемый), tuple (нет), dict, set; f-строки f\"{x:.2f}\"; отступы 4 пробела."
+            },
+            {
+              "title": "Управление",
+              "text": "if/elif/else, for x in iterable, while, range, enumerate, zip; функции def, return, аргументы по умолчанию, *args/**kwargs."
+            },
+            {
+              "title": "Срезы и генераторы",
+              "text": "seq[a:b:c], seq[::-1]; [x*x for x in nums if x % 2 == 0]; {k: v for ...}; (x for x in ...) — ленивый генератор."
+            }
+          ]
+        },
+        {
+          "title": {
+            "ru": "ООП и функции",
+            "uk": "ООП і функції"
+          },
+          "items": [
+            {
+              "title": "Классы",
+              "text": "class, __init__(self, ...), @property, @staticmethod, __str__/__repr__, __eq__, __len__; наследование class B(A), super(); @dataclass."
+            },
+            {
+              "title": "Функциональные приёмы",
+              "text": "lambda, map/filter, functools.lru_cache, декораторы через @wraps, генераторы yield, contextlib.contextmanager."
+            },
+            {
+              "title": "Исключения",
+              "text": "try/except ValueError as e/else/finally; raise; свой класс class MyError(Exception); не используйте голый except."
+            }
+          ]
+        },
+        {
+          "title": {
+            "ru": "Инструменты",
+            "uk": "Інструменти"
+          },
+          "items": [
+            {
+              "title": "Окружение",
+              "text": "python -m venv .venv; .venv\\Scripts\\activate (Windows); pip install -r requirements.txt; pip freeze > requirements.txt."
+            },
+            {
+              "title": "Файлы и JSON",
+              "text": "Path(\"data\") / \"file.json\"; path.read_text(encoding=\"utf-8\"); json.loads/load, json.dumps(obj, ensure_ascii=False, indent=2)."
+            },
+            {
+              "title": "Тесты и типы",
+              "text": "pytest -q; def test_add(): assert add(2, 2) == 4; аннотации def f(x: int) -> str; mypy, ruff."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git",
+      "icon": "Git",
+      "title": {
+        "ru": "Шпаргалка Git",
+        "uk": "Шпаргалка Git"
+      },
+      "sections": [
+        {
+          "title": {
+            "ru": "Ежедневные команды",
+            "uk": "Щоденні команди"
+          },
+          "items": [
+            {
+              "title": "Настройка",
+              "text": "git config --global user.name \"Name\"; git config --global user.email \"you@example.com\"; git init."
+            },
+            {
+              "title": "Цикл работы",
+              "text": "git status; git add .; git commit -m \"message\"; git log --oneline --graph; git diff."
+            },
+            {
+              "title": "Ветки",
+              "text": "git switch -c feature; git switch main; git merge feature; git rebase main (переписывает историю — осторожно)."
+            }
+          ]
+        },
+        {
+          "title": {
+            "ru": "Удалённые репозитории",
+            "uk": "Віддалені репозиторії"
+          },
+          "items": [
+            {
+              "title": "Синхронизация",
+              "text": "git remote add origin URL; git push -u origin main; git pull --rebase; git fetch."
+            },
+            {
+              "title": "Отмена изменений",
+              "text": "git restore file (рабочая копия); git restore --staged file; git revert commit (безопасно); git reset --hard — опасно."
+            },
+            {
+              "title": "Правила",
+              "text": "Не коммитьте секреты, .venv, node_modules (используйте .gitignore). Коммиты — небольшие и с осмысленным сообщением."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "engines",
+      "icon": "Game",
+      "title": {
+        "ru": "Шпаргалка по движкам",
+        "uk": "Шпаргалка з рушіїв"
+      },
+      "sections": [
+        {
+          "title": {
+            "ru": "Unity",
+            "uk": "Unity"
+          },
+          "items": [
+            {
+              "title": "Ключевые классы",
+              "text": "MonoBehaviour, GameObject, Transform, Rigidbody/Rigidbody2D, Collider, CharacterController, Camera; жизненный цикл Awake → Start → Update/FixedUpdate → OnDestroy."
+            },
+            {
+              "title": "Практика",
+              "text": "Движение: velocity/AddForce в FixedUpdate или CharacterController.Move; ввод: Input System; сцены и префабы; сборка через Build Profiles."
+            }
+          ]
+        },
+        {
+          "title": {
+            "ru": "Unreal Engine",
+            "uk": "Unreal Engine"
+          },
+          "items": [
+            {
+              "title": "Ключевые классы",
+              "text": "AActor, APawn, ACharacter, APlayerController, AGameModeBase, UGameInstance, UActorComponent; UCLASS/UPROPERTY/UFUNCTION."
+            },
+            {
+              "title": "Практика",
+              "text": "C++-модули в UBT, Enhanced Input, CharacterMovementComponent, Paper2D для 2D; упаковка через Project Launcher/Cook."
+            }
+          ]
+        },
+        {
+          "title": {
+            "ru": "Godot",
+            "uk": "Godot"
+          },
+          "items": [
+            {
+              "title": "Узлы и жизненный цикл",
+              "text": "Node, Node2D, Node3D, CharacterBody2D/3D, Area2D/3D, Control; _ready, _process(delta), _physics_process(delta), _input(event)."
+            },
+            {
+              "title": "GDScript и C#",
+              "text": "signal + emit/connect; @export; move_and_slide(); C# требует partial class и сборки .NET; экспорт — Export Templates."
+            }
+          ]
+        },
+        {
+          "title": {
+            "ru": "Phaser",
+            "uk": "Phaser"
+          },
+          "items": [
+            {
+              "title": "Сцены и физика",
+              "text": "Phaser.Game, Phaser.Scene (preload/create/update), physics.add.sprite/group, collider/overlap, setVelocity, setCollideWorldBounds."
+            },
+            {
+              "title": "Практика",
+              "text": "Группы и пулы объектов, this.scene.start(\"WinScene\", { score }), Vite для сборки, публикация статики."
+            }
+          ]
+        },
+        {
+          "title": {
+            "ru": "Pygame",
+            "uk": "Pygame"
+          },
+          "items": [
+            {
+              "title": "Цикл и объекты",
+              "text": "pygame.init, display.set_mode, event.get, Clock.tick(60), screen.fill, blit, display.flip; Rect, Surface, draw.rect."
+            },
+            {
+              "title": "Спрайты",
+              "text": "pygame.sprite.Sprite (image, rect, update), Group, spritecollide, spritecollideany, colliderect; PyInstaller/pygbag для сборки."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

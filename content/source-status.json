@@ -1,0 +1,548 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-30T14:49:25.004Z",
+  "method": "network-check",
+  "tool": "scripts/check-sources.mjs",
+  "timeoutMs": 15000,
+  "concurrency": 6,
+  "durationMs": 2922,
+  "summary": {
+    "total": 59,
+    "ok": 59,
+    "failed": 0,
+    "unchecked": 0
+  },
+  "entries": {
+    "ms-csharp-guide": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 279,
+      "checkedAt": "2026-12-30T14:49:22.083Z"
+    },
+    "ms-csharp-reference": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 395,
+      "checkedAt": "2026-12-30T14:49:22.169Z"
+    },
+    "ms-dotnet": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 126,
+      "checkedAt": "2026-12-30T14:49:22.170Z"
+    },
+    "ms-dotnet-api": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 248,
+      "checkedAt": "2026-12-30T14:49:22.170Z"
+    },
+    "dotnet-home": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://dotnet.microsoft.com/en-us/",
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 1006,
+      "checkedAt": "2026-12-30T14:49:22.170Z"
+    },
+    "ms-aspnet-core": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/aspnet/core/?view=aspnetcore-11.0",
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 249,
+      "checkedAt": "2026-12-30T14:49:22.172Z"
+    },
+    "ms-wpf": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 202,
+      "checkedAt": "2026-12-30T14:49:22.296Z"
+    },
+    "ms-efcore": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 197,
+      "checkedAt": "2026-12-30T14:49:22.363Z"
+    },
+    "unity-manual": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://docs.unity.com/en-us/engine/6000.7/manual",
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 614,
+      "checkedAt": "2026-12-30T14:49:22.418Z"
+    },
+    "unity-scriptref": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://docs.unity.com/en-us/engine/6000.7/script-reference",
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 800,
+      "checkedAt": "2026-12-30T14:49:22.421Z"
+    },
+    "learn-unity": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 1540,
+      "checkedAt": "2026-12-30T14:49:22.499Z"
+    },
+    "isocpp": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 176,
+      "checkedAt": "2026-12-30T14:49:22.560Z"
+    },
+    "cppreference": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://en.cppreference.com/",
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 144,
+      "checkedAt": "2026-12-30T14:49:22.564Z"
+    },
+    "ms-cpp": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/cpp/?view=msvc-180",
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 95,
+      "checkedAt": "2026-12-30T14:49:22.708Z"
+    },
+    "learncpp": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 129,
+      "checkedAt": "2026-12-30T14:49:22.736Z"
+    },
+    "gcc-docs": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 503,
+      "checkedAt": "2026-12-30T14:49:22.808Z"
+    },
+    "clang-docs": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 757,
+      "checkedAt": "2026-12-30T14:49:22.865Z"
+    },
+    "cmake-docs": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 493,
+      "checkedAt": "2026-12-30T14:49:23.032Z"
+    },
+    "unreal-docs": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-documentation",
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 731,
+      "checkedAt": "2026-12-30T14:49:23.176Z"
+    },
+    "unreal-cpp": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 254,
+      "checkedAt": "2026-12-30T14:49:23.221Z"
+    },
+    "dev-java": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 96,
+      "checkedAt": "2026-12-30T14:49:23.311Z"
+    },
+    "oracle-java-docs": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 141,
+      "checkedAt": "2026-12-30T14:49:23.407Z"
+    },
+    "oracle-javase": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 144,
+      "checkedAt": "2026-12-30T14:49:23.475Z"
+    },
+    "dev-java-learn": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 136,
+      "checkedAt": "2026-12-30T14:49:23.525Z"
+    },
+    "oracle-tutorial": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 104,
+      "checkedAt": "2026-12-30T14:49:23.548Z"
+    },
+    "baeldung": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 89,
+      "checkedAt": "2026-12-30T14:49:23.619Z"
+    },
+    "spring-guides": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://spring.io/guides/",
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 119,
+      "checkedAt": "2026-12-30T14:49:23.622Z"
+    },
+    "android-dev": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 406,
+      "checkedAt": "2026-12-30T14:49:23.653Z"
+    },
+    "maven-guides": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 95,
+      "checkedAt": "2026-12-30T14:49:23.661Z"
+    },
+    "gradle-docs": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 50,
+      "checkedAt": "2026-12-30T14:49:23.708Z"
+    },
+    "mdn-js": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 56,
+      "checkedAt": "2026-12-30T14:49:23.741Z"
+    },
+    "mdn-webapi": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 231,
+      "checkedAt": "2026-12-30T14:49:23.756Z"
+    },
+    "javascript-info": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 131,
+      "checkedAt": "2026-12-30T14:49:23.759Z"
+    },
+    "ecma262": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 187,
+      "checkedAt": "2026-12-30T14:49:23.798Z"
+    },
+    "node-docs": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 68,
+      "checkedAt": "2026-12-30T14:49:23.890Z"
+    },
+    "npm-docs": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 54,
+      "checkedAt": "2026-12-30T14:49:23.907Z"
+    },
+    "express-guide": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 272,
+      "checkedAt": "2026-12-30T14:49:23.958Z"
+    },
+    "electron-docs": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 159,
+      "checkedAt": "2026-12-30T14:49:23.961Z"
+    },
+    "typescript-docs": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 81,
+      "checkedAt": "2026-12-30T14:49:23.985Z"
+    },
+    "phaser-learn": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://phaser.io/tutorials",
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 349,
+      "checkedAt": "2026-12-30T14:49:23.987Z"
+    },
+    "phaser-docs": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://phaser.io/oss/docs/",
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 214,
+      "checkedAt": "2026-12-30T14:49:24.039Z"
+    },
+    "phaser-examples": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://phaser.io/oss/examples",
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 278,
+      "checkedAt": "2026-12-30T14:49:24.059Z"
+    },
+    "discordjs-guide": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://discordjs.guide/legacy",
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 676,
+      "checkedAt": "2026-12-30T14:49:24.066Z"
+    },
+    "python-docs": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 81,
+      "checkedAt": "2026-12-30T14:49:24.120Z"
+    },
+    "python-tutorial": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 22,
+      "checkedAt": "2026-12-30T14:49:24.201Z"
+    },
+    "peps": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 101,
+      "checkedAt": "2026-12-30T14:49:24.223Z"
+    },
+    "packaging": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://packaging.python.org/en/latest/",
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 331,
+      "checkedAt": "2026-12-30T14:49:24.230Z"
+    },
+    "pypi": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 80,
+      "checkedAt": "2026-12-30T14:49:24.253Z"
+    },
+    "pytest": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://docs.pytest.org/en/stable/",
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 663,
+      "checkedAt": "2026-12-30T14:49:24.324Z"
+    },
+    "fastapi": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 108,
+      "checkedAt": "2026-12-30T14:49:24.333Z"
+    },
+    "django": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://docs.djangoproject.com/en/6.1/",
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 93,
+      "checkedAt": "2026-12-30T14:49:24.336Z"
+    },
+    "numpy": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 218,
+      "checkedAt": "2026-12-30T14:49:24.338Z"
+    },
+    "pytorch": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://docs.pytorch.org/docs/stable/index.html",
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 499,
+      "checkedAt": "2026-12-30T14:49:24.429Z"
+    },
+    "sklearn": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 81,
+      "checkedAt": "2026-12-30T14:49:24.441Z"
+    },
+    "pygame": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 183,
+      "checkedAt": "2026-12-30T14:49:24.522Z"
+    },
+    "godot-docs": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://docs.godotengine.org/en/stable/",
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 330,
+      "checkedAt": "2026-12-30T14:49:24.557Z"
+    },
+    "godot-api": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 296,
+      "checkedAt": "2026-12-30T14:49:24.562Z"
+    },
+    "godot-start": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 105,
+      "checkedAt": "2026-12-30T14:49:24.706Z"
+    },
+    "git-book": {
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "method": "GET",
+      "attempts": 1,
+      "durationMs": 262,
+      "checkedAt": "2026-12-30T14:49:24.742Z"
+    }
+  }
+}

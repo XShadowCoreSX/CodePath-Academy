@@ -1,0 +1,845 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "ms-csharp-guide",
+      "title": "Руководство по C# — Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/",
+      "languages": [
+        "csharp"
+      ],
+      "category": "language",
+      "docType": "Официальное руководство по языку",
+      "license": "CC BY 4.0 (документация Microsoft Learn); примеры кода — MIT",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "ms-csharp-reference",
+      "title": "Справочник по C# — Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/",
+      "languages": [
+        "csharp"
+      ],
+      "category": "language-reference",
+      "docType": "Официальный справочник по языку",
+      "license": "CC BY 4.0 (документация Microsoft Learn)",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "ms-dotnet",
+      "title": "Документация .NET — Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/dotnet/",
+      "languages": [
+        "csharp"
+      ],
+      "category": "platform",
+      "docType": "Официальная документация платформы",
+      "license": "CC BY 4.0 (документация Microsoft Learn)",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "ms-dotnet-api",
+      "title": "Справочник API .NET — Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/",
+      "languages": [
+        "csharp"
+      ],
+      "category": "api-reference",
+      "docType": "Официальный справочник API",
+      "license": "CC BY 4.0 (документация Microsoft Learn)",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "dotnet-home",
+      "title": "Официальный сайт .NET",
+      "url": "https://dotnet.microsoft.com/",
+      "languages": [
+        "csharp"
+      ],
+      "category": "platform",
+      "docType": "Портал загрузки и обзоров платформы",
+      "license": "Условия использования сайта Microsoft",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "ms-aspnet-core",
+      "title": "Документация ASP.NET Core — Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/aspnet/core/",
+      "languages": [
+        "csharp"
+      ],
+      "category": "framework",
+      "docType": "Официальная документация веб-фреймворка",
+      "license": "CC BY 4.0 (документация Microsoft Learn)",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "ms-wpf",
+      "title": "Документация WPF — Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/dotnet/desktop/wpf/",
+      "languages": [
+        "csharp"
+      ],
+      "category": "framework",
+      "docType": "Официальная документация настольного фреймворка",
+      "license": "CC BY 4.0 (документация Microsoft Learn)",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "ms-efcore",
+      "title": "Документация Entity Framework Core — Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/ef/core/",
+      "languages": [
+        "csharp"
+      ],
+      "category": "framework",
+      "docType": "Официальная документация ORM",
+      "license": "CC BY 4.0 (документация Microsoft Learn)",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "unity-manual",
+      "title": "Руководство Unity Manual",
+      "url": "https://docs.unity3d.com/Manual/",
+      "languages": [
+        "csharp",
+        "unity"
+      ],
+      "category": "engine",
+      "docType": "Официальное руководство игрового движка",
+      "license": "Проприетарная документация Unity Technologies; копирование и распространение не разрешены",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "unity-scriptref",
+      "title": "Справочник API Unity ScriptReference",
+      "url": "https://docs.unity3d.com/ScriptReference/",
+      "languages": [
+        "csharp",
+        "unity"
+      ],
+      "category": "api-reference",
+      "docType": "Официальный справочник API движка",
+      "license": "Проприетарная документация Unity Technologies",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "learn-unity",
+      "title": "Unity Learn — официальные учебные материалы",
+      "url": "https://learn.unity.com/",
+      "languages": [
+        "csharp",
+        "unity"
+      ],
+      "category": "learning-platform",
+      "docType": "Официальная образовательная платформа",
+      "license": "Условия использования Unity Learn",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "isocpp",
+      "title": "isocpp.org — стандарт C++ и новости комитета",
+      "url": "https://isocpp.org/",
+      "languages": [
+        "cpp"
+      ],
+      "category": "language",
+      "docType": "Официальный портал стандарта C++",
+      "license": "Условия сайта isocpp.org; отдельные материалы имеют собственные лицензии",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "cppreference",
+      "title": "cppreference.com — справочник по C++",
+      "url": "https://en.cppreference.com/w/",
+      "languages": [
+        "cpp"
+      ],
+      "category": "language-reference",
+      "docType": "Справочник по языку и стандартной библиотеке",
+      "license": "CC BY-SA 4.0 (текст), код примеров — CC0",
+      "priority": 2,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "ms-cpp",
+      "title": "Документация по C++ — Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/cpp/",
+      "languages": [
+        "cpp"
+      ],
+      "category": "language",
+      "docType": "Официальная документация по C++ в экосистеме Microsoft",
+      "license": "CC BY 4.0 (документация Microsoft Learn)",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "learncpp",
+      "title": "LearnCpp.com — учебник по C++",
+      "url": "https://www.learncpp.com/",
+      "languages": [
+        "cpp"
+      ],
+      "category": "learning-platform",
+      "docType": "Учебный сайт",
+      "license": "© LearnCpp.com; копирование и перепубликация без разрешения запрещены",
+      "priority": 2,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "gcc-docs",
+      "title": "Документация GCC",
+      "url": "https://gcc.gnu.org/onlinedocs/",
+      "languages": [
+        "cpp"
+      ],
+      "category": "toolchain",
+      "docType": "Официальная документация компилятора",
+      "license": "GFDL 1.3 для документации; GPL для кода",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "clang-docs",
+      "title": "Документация Clang",
+      "url": "https://clang.llvm.org/docs/",
+      "languages": [
+        "cpp"
+      ],
+      "category": "toolchain",
+      "docType": "Официальная документация компилятора",
+      "license": "Apache 2.0 with LLVM Exceptions",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "cmake-docs",
+      "title": "Документация CMake",
+      "url": "https://cmake.org/documentation/",
+      "languages": [
+        "cpp"
+      ],
+      "category": "toolchain",
+      "docType": "Официальная документация системы сборки",
+      "license": "BSD 3-Clause (проект CMake)",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "unreal-docs",
+      "title": "Документация Unreal Engine",
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/",
+      "languages": [
+        "cpp",
+        "unreal"
+      ],
+      "category": "engine",
+      "docType": "Официальная документация игрового движка",
+      "license": "Условия Epic Games; документация проприетарная",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "unreal-cpp",
+      "title": "Программирование на C++ в Unreal Engine",
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/programming-with-cplusplus-in-unreal-engine",
+      "languages": [
+        "cpp",
+        "unreal"
+      ],
+      "category": "engine",
+      "docType": "Официальное руководство по C++ в движке",
+      "license": "Условия Epic Games",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "dev-java",
+      "title": "dev.java — официальный портал для разработчиков Java",
+      "url": "https://dev.java/",
+      "languages": [
+        "java"
+      ],
+      "category": "language",
+      "docType": "Официальный учебный портал",
+      "license": "Условия Oracle; отдельные материалы могут иметь собственные лицензии",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "oracle-java-docs",
+      "title": "Документация Java — Oracle",
+      "url": "https://docs.oracle.com/en/java/",
+      "languages": [
+        "java"
+      ],
+      "category": "language-reference",
+      "docType": "Официальная документация платформы",
+      "license": "Условия Oracle; документация проприетарная",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "oracle-javase",
+      "title": "Документация Java SE — Oracle",
+      "url": "https://docs.oracle.com/en/java/javase/",
+      "languages": [
+        "java"
+      ],
+      "category": "api-reference",
+      "docType": "Официальная документация и API Java SE",
+      "license": "Условия Oracle",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "dev-java-learn",
+      "title": "dev.java/learn — официальные уроки Java",
+      "url": "https://dev.java/learn/",
+      "languages": [
+        "java"
+      ],
+      "category": "learning-platform",
+      "docType": "Официальные учебные материалы",
+      "license": "Условия Oracle",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "oracle-tutorial",
+      "title": "The Java Tutorials — Oracle",
+      "url": "https://docs.oracle.com/javase/tutorial/",
+      "languages": [
+        "java"
+      ],
+      "category": "learning-platform",
+      "docType": "Официальное руководство (архивное)",
+      "license": "Условия Oracle",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "baeldung",
+      "title": "Baeldung — руководства по Java и Spring",
+      "url": "https://www.baeldung.com/",
+      "languages": [
+        "java"
+      ],
+      "category": "learning-platform",
+      "docType": "Учебные статьи сообщества",
+      "license": "© Baeldung; условия сайта, перепубликация запрещена",
+      "priority": 2,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "spring-guides",
+      "title": "Spring Guides — официальные руководства",
+      "url": "https://spring.io/guides",
+      "languages": [
+        "java"
+      ],
+      "category": "framework",
+      "docType": "Официальные учебные руководства",
+      "license": "Apache 2.0 для примеров кода; условия сайта Spring",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "android-dev",
+      "title": "Android Developers — документация",
+      "url": "https://developer.android.com/develop",
+      "languages": [
+        "java",
+        "kotlin"
+      ],
+      "category": "platform",
+      "docType": "Официальная документация платформы",
+      "license": "CC BY 2.5 (текст), Apache 2.0 (примеры кода), если не указано иное",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "maven-guides",
+      "title": "Руководства Apache Maven",
+      "url": "https://maven.apache.org/guides/",
+      "languages": [
+        "java"
+      ],
+      "category": "toolchain",
+      "docType": "Официальная документация системы сборки",
+      "license": "Apache 2.0",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "gradle-docs",
+      "title": "Gradle User Manual",
+      "url": "https://docs.gradle.org/current/userguide/userguide.html",
+      "languages": [
+        "java"
+      ],
+      "category": "toolchain",
+      "docType": "Официальное руководство пользователя",
+      "license": "Apache 2.0 (проект Gradle); уточняйте условия документации",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "mdn-js",
+      "title": "MDN Web Docs — JavaScript",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+      "languages": [
+        "javascript"
+      ],
+      "category": "language",
+      "docType": "Справочник и руководства по языку",
+      "license": "CC BY-SA 2.5 (текст); примеры кода — CC0 / MIT",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "mdn-webapi",
+      "title": "MDN Web Docs — Web APIs",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API",
+      "languages": [
+        "javascript"
+      ],
+      "category": "api-reference",
+      "docType": "Справочник браузерных API",
+      "license": "CC BY-SA 2.5 (текст); примеры кода — CC0 / MIT",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "javascript-info",
+      "title": "javascript.info — современный учебник JavaScript",
+      "url": "https://javascript.info/",
+      "languages": [
+        "javascript"
+      ],
+      "category": "learning-platform",
+      "docType": "Учебник",
+      "license": "CC BY-NC-SA 4.0 (текст); код примеров — MIT; коммерческое копирование ограничено",
+      "priority": 2,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "ecma262",
+      "title": "ECMAScript Language Specification (ECMA-262)",
+      "url": "https://tc39.es/ecma262/",
+      "languages": [
+        "javascript"
+      ],
+      "category": "specification",
+      "docType": "Официальная спецификация языка",
+      "license": "© Ecma International; условия Ecma",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "node-docs",
+      "title": "Документация Node.js",
+      "url": "https://nodejs.org/docs/latest/api/",
+      "languages": [
+        "javascript"
+      ],
+      "category": "platform",
+      "docType": "Официальная документация среды выполнения",
+      "license": "MIT (проект Node.js); условия документации уточняйте на сайте",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "npm-docs",
+      "title": "Документация npm",
+      "url": "https://docs.npmjs.com/",
+      "languages": [
+        "javascript"
+      ],
+      "category": "toolchain",
+      "docType": "Документация пакетного менеджера",
+      "license": "Условия npm, Inc.; открытая лицензия не указана",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "express-guide",
+      "title": "Руководство Express",
+      "url": "https://expressjs.com/en/guide/",
+      "languages": [
+        "javascript"
+      ],
+      "category": "framework",
+      "docType": "Официальное руководство веб-фреймворка",
+      "license": "MIT (проект Express); условия документации уточняйте на сайте",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "electron-docs",
+      "title": "Документация Electron",
+      "url": "https://www.electronjs.org/docs/latest/",
+      "languages": [
+        "javascript"
+      ],
+      "category": "framework",
+      "docType": "Официальная документация фреймворка",
+      "license": "MIT",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "typescript-docs",
+      "title": "Документация TypeScript",
+      "url": "https://www.typescriptlang.org/docs/",
+      "languages": [
+        "javascript",
+        "typescript"
+      ],
+      "category": "language",
+      "docType": "Официальная документация надстройки над JavaScript",
+      "license": "Apache 2.0 (проект TypeScript)",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "phaser-learn",
+      "title": "Phaser Learn — учебные материалы",
+      "url": "https://phaser.io/learn",
+      "languages": [
+        "javascript",
+        "phaser"
+      ],
+      "category": "engine",
+      "docType": "Официальные обучающие материалы",
+      "license": "MIT (проект Phaser)",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "phaser-docs",
+      "title": "Документация Phaser",
+      "url": "https://docs.phaser.io/",
+      "languages": [
+        "javascript",
+        "phaser"
+      ],
+      "category": "engine",
+      "docType": "Официальная документация движка",
+      "license": "MIT (проект Phaser)",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "phaser-examples",
+      "title": "Phaser Examples — официальные примеры",
+      "url": "https://phaser.io/examples",
+      "languages": [
+        "javascript",
+        "phaser"
+      ],
+      "category": "engine",
+      "docType": "Галерея официальных примеров",
+      "license": "MIT (проект Phaser)",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "discordjs-guide",
+      "title": "discord.js Guide",
+      "url": "https://discordjs.guide/",
+      "languages": [
+        "javascript"
+      ],
+      "category": "framework",
+      "docType": "Официальное руководство библиотеки",
+      "license": "MIT (репозиторий руководства); условия сайта уточняйте",
+      "priority": 2,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "python-docs",
+      "title": "Документация Python 3",
+      "url": "https://docs.python.org/3/",
+      "languages": [
+        "python"
+      ],
+      "category": "language-reference",
+      "docType": "Официальная документация языка и библиотеки",
+      "license": "PSF License Agreement v2; примеры кода — PSF",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "python-tutorial",
+      "title": "Учебник Python 3",
+      "url": "https://docs.python.org/3/tutorial/",
+      "languages": [
+        "python"
+      ],
+      "category": "learning-platform",
+      "docType": "Официальный учебник",
+      "license": "PSF License Agreement v2",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "peps",
+      "title": "Python Enhancement Proposals (PEPs)",
+      "url": "https://peps.python.org/",
+      "languages": [
+        "python"
+      ],
+      "category": "specification",
+      "docType": "Официальные предложения по развитию языка",
+      "license": "Разные лицензии (часто public domain / CC0); смотрите каждый PEP",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "packaging",
+      "title": "Python Packaging User Guide",
+      "url": "https://packaging.python.org/",
+      "languages": [
+        "python"
+      ],
+      "category": "toolchain",
+      "docType": "Официальное руководство по упаковке",
+      "license": "CC BY-SA 4.0 / PSF; уточняйте на сайте",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "pypi",
+      "title": "PyPI — Python Package Index",
+      "url": "https://pypi.org/",
+      "languages": [
+        "python"
+      ],
+      "category": "package-registry",
+      "docType": "Каталог пакетов",
+      "license": "Условия использования PyPI; лицензии пакетов разные",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "pytest",
+      "title": "Документация pytest",
+      "url": "https://pytest.org/",
+      "languages": [
+        "python"
+      ],
+      "category": "toolchain",
+      "docType": "Официальная документация фреймворка тестирования",
+      "license": "MIT",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "fastapi",
+      "title": "Документация FastAPI",
+      "url": "https://fastapi.tiangolo.com/",
+      "languages": [
+        "python"
+      ],
+      "category": "framework",
+      "docType": "Официальная документация веб-фреймворка",
+      "license": "MIT",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "django",
+      "title": "Документация Django",
+      "url": "https://docs.djangoproject.com/",
+      "languages": [
+        "python"
+      ],
+      "category": "framework",
+      "docType": "Официальная документация веб-фреймворка",
+      "license": "BSD 3-Clause (проект Django)",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "numpy",
+      "title": "Документация NumPy",
+      "url": "https://numpy.org/doc/",
+      "languages": [
+        "python"
+      ],
+      "category": "library",
+      "docType": "Официальная документация библиотеки",
+      "license": "BSD 3-Clause",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "pytorch",
+      "title": "Документация PyTorch",
+      "url": "https://pytorch.org/docs/stable/index.html",
+      "languages": [
+        "python"
+      ],
+      "category": "library",
+      "docType": "Официальная документация библиотеки",
+      "license": "BSD 3-Clause (код); тексты документации могут иметь отдельную лицензию",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "sklearn",
+      "title": "Руководство пользователя scikit-learn",
+      "url": "https://scikit-learn.org/stable/user_guide.html",
+      "languages": [
+        "python"
+      ],
+      "category": "library",
+      "docType": "Официальное руководство библиотеки",
+      "license": "BSD 3-Clause",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "pygame",
+      "title": "Документация Pygame",
+      "url": "https://www.pygame.org/docs/",
+      "languages": [
+        "python",
+        "pygame"
+      ],
+      "category": "engine",
+      "docType": "Официальная документация библиотеки",
+      "license": "LGPL 2.1+ (проект Pygame)",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "godot-docs",
+      "title": "Документация Godot Engine",
+      "url": "https://docs.godotengine.org/",
+      "languages": [
+        "gdscript",
+        "godot"
+      ],
+      "category": "engine",
+      "docType": "Официальная документация движка",
+      "license": "CC BY 4.0 (документация); MIT (код движка)",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "godot-api",
+      "title": "Справочник классов Godot",
+      "url": "https://docs.godotengine.org/en/stable/classes/",
+      "languages": [
+        "gdscript",
+        "godot"
+      ],
+      "category": "api-reference",
+      "docType": "Официальный справочник API",
+      "license": "CC BY 4.0 (документация); MIT (код движка)",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "godot-start",
+      "title": "Руководство по началу работы с Godot",
+      "url": "https://docs.godotengine.org/en/stable/getting_started/introduction/index.html",
+      "languages": [
+        "gdscript",
+        "godot"
+      ],
+      "category": "learning-platform",
+      "docType": "Официальные обучающие материалы",
+      "license": "CC BY 4.0 (документация)",
+      "priority": 1,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    },
+    {
+      "id": "git-book",
+      "title": "Pro Git (2-е издание, русский перевод)",
+      "url": "https://git-scm.com/book/ru/v2",
+      "languages": [
+        "common"
+      ],
+      "category": "toolchain",
+      "docType": "Книга по системе контроля версий",
+      "license": "CC BY-NC-SA 3.0 (оригинал); перевод может иметь свои условия",
+      "priority": 2,
+      "version": "Актуальная онлайн-версия (rolling); фиксированного номера нет",
+      "onlineOnly": true
+    }
+  ]
+}

@@ -1,0 +1,594 @@
+{
+  "schemaVersion": 1,
+  "routes": [
+    {
+      "id": "route-core",
+      "kind": "core",
+      "icon": "🧭",
+      "color": "#7c5cff",
+      "order": 0,
+      "title": {
+        "ru": "Общие основы программирования",
+        "uk": "Загальні основи програмування"
+      },
+      "description": {
+        "ru": "20 фундаментальных тем, общих для всех языков: алгоритмы, структуры данных, ООП, Git, тестирование и безопасность. Каждая тема один раз объясняется по-русски и по-украински и сразу показывается на всех пяти языках.",
+        "uk": "20 фундаментальних тем, спільних для всіх мов: алгоритми, структури даних, ООП, Git, тестування й безпека. Кожна тема один раз пояснюється українською та російською й одразу показується всіма п’ятьма мовами."
+      },
+      "courseIds": [
+        "core"
+      ],
+      "lessonIds": [
+        "core-01",
+        "core-02",
+        "core-03",
+        "core-04",
+        "core-05",
+        "core-06",
+        "core-07",
+        "core-08",
+        "core-09",
+        "core-10",
+        "core-11",
+        "core-12",
+        "core-13",
+        "core-14",
+        "core-15",
+        "core-16",
+        "core-17",
+        "core-18",
+        "core-19",
+        "core-20"
+      ]
+    },
+    {
+      "id": "route-csharp",
+      "kind": "language",
+      "languageId": "csharp",
+      "icon": "C#",
+      "color": "#6d5dfc",
+      "order": 1,
+      "title": {
+        "ru": "C# и платформа .NET",
+        "uk": "C# і платформа .NET"
+      },
+      "description": {
+        "ru": "Строго типизированный язык для .NET: от консольных программ до Unity, WPF и ASP.NET Core. Подходит для игр, настольных и серверных приложений.",
+        "uk": "Суворо типізована мова для .NET: від консольних програм до Unity, WPF і ASP.NET Core. Підходить для ігор, настільних і серверних застосунків."
+      },
+      "tagline": {
+        "ru": "Игры на Unity, настольные приложения и серверные API",
+        "uk": "Ігри на Unity, настільні застосунки й серверні API"
+      },
+      "courseIds": [
+        "core",
+        "csharp"
+      ],
+      "specLessonIds": [
+        "unity-2d-1",
+        "unity-3d-1",
+        "godot-2"
+      ],
+      "lessonIds": [
+        "core-01",
+        "core-02",
+        "core-03",
+        "core-04",
+        "core-05",
+        "core-06",
+        "core-07",
+        "core-08",
+        "core-09",
+        "core-10",
+        "core-11",
+        "core-12",
+        "core-13",
+        "core-14",
+        "core-15",
+        "core-16",
+        "core-17",
+        "core-18",
+        "core-19",
+        "core-20",
+        "cs-b1",
+        "cs-b2",
+        "cs-i1",
+        "cs-i2",
+        "cs-a1",
+        "cs-a2",
+        "cs-s1",
+        "cs-s2",
+        "unity-2d-1",
+        "unity-3d-1",
+        "godot-2"
+      ],
+      "baseCount": 28
+    },
+    {
+      "id": "route-cpp",
+      "kind": "language",
+      "languageId": "cpp",
+      "icon": "C++",
+      "color": "#1f9d8b",
+      "order": 2,
+      "title": {
+        "ru": "C++ и системное программирование",
+        "uk": "C++ і системне програмування"
+      },
+      "description": {
+        "ru": "Мощный компилируемый язык с ручным управлением памятью. Используется в Unreal Engine, игровых движках, системном ПО и высоконагруженных приложениях.",
+        "uk": "Потужна компільована мова з ручним керуванням пам’яттю. Використовується в Unreal Engine, ігрових рушіях, системному ПЗ і високонавантажених застосунках."
+      },
+      "tagline": {
+        "ru": "Unreal Engine, игровые движки и высокопроизводительные программы",
+        "uk": "Unreal Engine, ігрові рушії та високопродуктивні програми"
+      },
+      "courseIds": [
+        "core",
+        "cpp"
+      ],
+      "specLessonIds": [
+        "unreal-2d-1",
+        "unreal-3d-1"
+      ],
+      "lessonIds": [
+        "core-01",
+        "core-02",
+        "core-03",
+        "core-04",
+        "core-05",
+        "core-06",
+        "core-07",
+        "core-08",
+        "core-09",
+        "core-10",
+        "core-11",
+        "core-12",
+        "core-13",
+        "core-14",
+        "core-15",
+        "core-16",
+        "core-17",
+        "core-18",
+        "core-19",
+        "core-20",
+        "cpp-b1",
+        "cpp-b2",
+        "cpp-i1",
+        "cpp-i2",
+        "cpp-a1",
+        "cpp-a2",
+        "cpp-s1",
+        "cpp-s2",
+        "unreal-2d-1",
+        "unreal-3d-1"
+      ],
+      "baseCount": 28
+    },
+    {
+      "id": "route-java",
+      "kind": "language",
+      "languageId": "java",
+      "icon": "J",
+      "color": "#e07b39",
+      "order": 3,
+      "title": {
+        "ru": "Java и JVM",
+        "uk": "Java і JVM"
+      },
+      "description": {
+        "ru": "Объектно-ориентированный язык для JVM: надёжный backend, Android-приложения, настольные программы и серверные системы.",
+        "uk": "Об’єктно-орієнтована мова для JVM: надійний backend, Android-застосунки, настільні програми й серверні системи."
+      },
+      "tagline": {
+        "ru": "Backend на Spring Boot, Android и корпоративные системы",
+        "uk": "Backend на Spring Boot, Android і корпоративні системи"
+      },
+      "courseIds": [
+        "core",
+        "java"
+      ],
+      "specLessonIds": [],
+      "lessonIds": [
+        "core-01",
+        "core-02",
+        "core-03",
+        "core-04",
+        "core-05",
+        "core-06",
+        "core-07",
+        "core-08",
+        "core-09",
+        "core-10",
+        "core-11",
+        "core-12",
+        "core-13",
+        "core-14",
+        "core-15",
+        "core-16",
+        "core-17",
+        "core-18",
+        "core-19",
+        "core-20",
+        "java-b1",
+        "java-b2",
+        "java-i1",
+        "java-i2",
+        "java-a1",
+        "java-s1",
+        "java-s2"
+      ],
+      "baseCount": 27
+    },
+    {
+      "id": "route-javascript",
+      "kind": "language",
+      "languageId": "javascript",
+      "icon": "JS",
+      "color": "#e8b923",
+      "order": 4,
+      "title": {
+        "ru": "JavaScript, TypeScript и Node.js",
+        "uk": "JavaScript, TypeScript і Node.js"
+      },
+      "description": {
+        "ru": "Язык веба и универсальная экосистема: браузер, Node.js, React-подобные интерфейсы, Electron, Discord-боты и 2D-игры.",
+        "uk": "Мова вебу й універсальна екосистема: браузер, Node.js, інтерфейси, Electron, Discord-боти й 2D-ігри."
+      },
+      "tagline": {
+        "ru": "Веб, Electron, Discord-боты, серверы и игры на Phaser",
+        "uk": "Веб, Electron, Discord-боти, сервери й ігри на Phaser"
+      },
+      "courseIds": [
+        "core",
+        "javascript"
+      ],
+      "specLessonIds": [
+        "phaser-1",
+        "phaser-2"
+      ],
+      "lessonIds": [
+        "core-01",
+        "core-02",
+        "core-03",
+        "core-04",
+        "core-05",
+        "core-06",
+        "core-07",
+        "core-08",
+        "core-09",
+        "core-10",
+        "core-11",
+        "core-12",
+        "core-13",
+        "core-14",
+        "core-15",
+        "core-16",
+        "core-17",
+        "core-18",
+        "core-19",
+        "core-20",
+        "js-b1",
+        "js-b2",
+        "js-i1",
+        "js-i2",
+        "js-a1",
+        "js-a2",
+        "js-s1",
+        "js-s2",
+        "phaser-1",
+        "phaser-2"
+      ],
+      "baseCount": 28
+    },
+    {
+      "id": "route-python",
+      "kind": "language",
+      "languageId": "python",
+      "icon": "Py",
+      "color": "#3572a5",
+      "order": 5,
+      "title": {
+        "ru": "Python и прикладной ИИ",
+        "uk": "Python і прикладний ШІ"
+      },
+      "description": {
+        "ru": "Простой и выразительный язык для автоматизации, анализа данных, машинного обучения, веб-API и игр на Pygame.",
+        "uk": "Проста й виразна мова для автоматизації, аналізу даних, машинного навчання, веб-API та ігор на Pygame."
+      },
+      "tagline": {
+        "ru": "Искусственный интеллект, автоматизация, backend и Pygame",
+        "uk": "Штучний інтелект, автоматизація, backend і Pygame"
+      },
+      "courseIds": [
+        "core",
+        "python"
+      ],
+      "specLessonIds": [
+        "pygame-1",
+        "pygame-2"
+      ],
+      "lessonIds": [
+        "core-01",
+        "core-02",
+        "core-03",
+        "core-04",
+        "core-05",
+        "core-06",
+        "core-07",
+        "core-08",
+        "core-09",
+        "core-10",
+        "core-11",
+        "core-12",
+        "core-13",
+        "core-14",
+        "core-15",
+        "core-16",
+        "core-17",
+        "core-18",
+        "core-19",
+        "core-20",
+        "py-b1",
+        "py-b2",
+        "py-i1",
+        "py-i2",
+        "py-a1",
+        "py-a2",
+        "py-s1",
+        "py-s2",
+        "pygame-1",
+        "pygame-2"
+      ],
+      "baseCount": 28
+    },
+    {
+      "id": "route-game-development-2d",
+      "kind": "specialization",
+      "specializationId": "game-development-2d",
+      "icon": "🎮",
+      "color": "#7c5cff",
+      "order": 100,
+      "title": {
+        "ru": "Разработка 2D-игр",
+        "uk": "Розробка 2D-ігор"
+      },
+      "description": {
+        "ru": "Создание двумерных игр: игровой цикл, спрайты, коллизии, уровни, счёт и сборка проектов на Unity, Godot, Phaser и Pygame, а также плагины для Minecraft на Java.",
+        "uk": "Створення двовимірних ігор: ігровий цикл, спрайти, колізії, рівні, рахунок і збирання проєктів на Unity, Godot, Phaser і Pygame, а також плагіни для Minecraft на Java."
+      },
+      "courseIds": [
+        "game-unity",
+        "game-godot",
+        "game-phaser",
+        "game-pygame"
+      ],
+      "lessonIds": [
+        "cpp-s1",
+        "java-s2",
+        "unity-2d-1",
+        "unity-3d-1",
+        "unreal-2d-1",
+        "godot-1",
+        "godot-2",
+        "phaser-1",
+        "phaser-2",
+        "pygame-1",
+        "pygame-2"
+      ]
+    },
+    {
+      "id": "route-game-development-3d",
+      "kind": "specialization",
+      "specializationId": "game-development-3d",
+      "icon": "🧊",
+      "color": "#4f7cff",
+      "order": 101,
+      "title": {
+        "ru": "Разработка 3D-игр",
+        "uk": "Розробка 3D-ігор"
+      },
+      "description": {
+        "ru": "Трёхмерные миры: персонажи, камеры, физика, освещение и упаковка проектов в Unity, Unreal Engine и Godot.",
+        "uk": "Тривимірні світи: персонажі, камери, фізика, освітлення й пакування проєктів у Unity, Unreal Engine і Godot."
+      },
+      "courseIds": [
+        "game-unity",
+        "game-unreal",
+        "game-godot"
+      ],
+      "lessonIds": [
+        "cpp-s1",
+        "unity-2d-1",
+        "unity-3d-1",
+        "unreal-2d-1",
+        "unreal-3d-1",
+        "godot-1",
+        "godot-2"
+      ]
+    },
+    {
+      "id": "route-desktop-development",
+      "kind": "specialization",
+      "specializationId": "desktop-development",
+      "icon": "🖥️",
+      "color": "#2f9e8f",
+      "order": 102,
+      "title": {
+        "ru": "Разработка настольных приложений",
+        "uk": "Розробка настільних застосунків"
+      },
+      "description": {
+        "ru": "Windows-приложения с удобным интерфейсом: WPF и MVVM на C#, Electron и JavaScript, архитектура приложений и сборка установщиков.",
+        "uk": "Windows-застосунки зі зручним інтерфейсом: WPF і MVVM на C#, Electron і JavaScript, архітектура застосунків і збирання інсталяторів."
+      },
+      "courseIds": [],
+      "lessonIds": [
+        "cs-a1",
+        "cs-s1",
+        "cpp-a1",
+        "js-s1"
+      ]
+    },
+    {
+      "id": "route-web-development",
+      "kind": "specialization",
+      "specializationId": "web-development",
+      "icon": "🌐",
+      "color": "#2d7ff9",
+      "order": 103,
+      "title": {
+        "ru": "Разработка веб-приложений",
+        "uk": "Розробка веб-застосунків"
+      },
+      "description": {
+        "ru": "От DOM и событий до REST API и веб-фреймворков: JavaScript и TypeScript, ASP.NET Core, Spring Boot, FastAPI и Django.",
+        "uk": "Від DOM і подій до REST API та веб-фреймворків: JavaScript і TypeScript, ASP.NET Core, Spring Boot, FastAPI і Django."
+      },
+      "courseIds": [],
+      "lessonIds": [
+        "cs-a2",
+        "cs-s2",
+        "java-a1",
+        "js-a1",
+        "py-a2"
+      ]
+    },
+    {
+      "id": "route-backend-development",
+      "kind": "specialization",
+      "specializationId": "backend-development",
+      "icon": "⚙️",
+      "color": "#5a67d8",
+      "order": 104,
+      "title": {
+        "ru": "Разработка серверных приложений",
+        "uk": "Розробка серверних застосунків"
+      },
+      "description": {
+        "ru": "Серверная логика, базы данных, очереди, безопасность и REST API на ASP.NET Core, Spring Boot, Express и FastAPI, а также многопоточность и сети в C++.",
+        "uk": "Серверна логіка, бази даних, черги, безпека й REST API на ASP.NET Core, Spring Boot, Express і FastAPI, а також багатопотоковість і мережі в C++."
+      },
+      "courseIds": [],
+      "lessonIds": [
+        "cpp-a2",
+        "java-a1",
+        "java-s2",
+        "js-a1",
+        "js-a2",
+        "js-s2",
+        "py-a1",
+        "py-a2"
+      ]
+    },
+    {
+      "id": "route-mobile-development",
+      "kind": "specialization",
+      "specializationId": "mobile-development",
+      "icon": "📱",
+      "color": "#3bb273",
+      "order": 105,
+      "title": {
+        "ru": "Разработка мобильных приложений",
+        "uk": "Розробка мобільних застосунків"
+      },
+      "description": {
+        "ru": "Android-разработка на Java: активности, жизненный цикл, макеты, адаптеры списков и подготовка приложения к публикации.",
+        "uk": "Android-розробка на Java: активности, життєвий цикл, макети, адаптери списків і підготовка застосунку до публікації."
+      },
+      "courseIds": [],
+      "lessonIds": [
+        "java-i2",
+        "java-s1"
+      ]
+    },
+    {
+      "id": "route-game-engine-development",
+      "kind": "specialization",
+      "specializationId": "game-engine-development",
+      "icon": "🛠️",
+      "color": "#c05621",
+      "order": 106,
+      "title": {
+        "ru": "Разработка игровых движков",
+        "uk": "Розробка ігрових рушіїв"
+      },
+      "description": {
+        "ru": "Внутреннее устройство движка: игровой цикл, ECS, рендеринг, физика, ресурсы и архитектура на C++ и GDScript.",
+        "uk": "Внутрішня будова рушія: ігровий цикл, ECS, рендеринг, фізика, ресурси й архітектура на C++ і GDScript."
+      },
+      "courseIds": [
+        "game-godot"
+      ],
+      "lessonIds": [
+        "cpp-a1",
+        "cpp-s2",
+        "godot-1",
+        "godot-2"
+      ]
+    },
+    {
+      "id": "route-ai-ml",
+      "kind": "specialization",
+      "specializationId": "ai-ml",
+      "icon": "🤖",
+      "color": "#9f5cf5",
+      "order": 107,
+      "title": {
+        "ru": "Искусственный интеллект и машинное обучение",
+        "uk": "Штучний інтелект і машинне навчання"
+      },
+      "description": {
+        "ru": "Python для данных и ИИ: NumPy, scikit-learn, PyTorch, подготовка признаков, обучение и честная оценка моделей.",
+        "uk": "Python для даних і ШІ: NumPy, scikit-learn, PyTorch, підготовка ознак, навчання й чесна оцінка моделей."
+      },
+      "courseIds": [],
+      "lessonIds": [
+        "py-i2",
+        "py-s1"
+      ]
+    },
+    {
+      "id": "route-automation",
+      "kind": "specialization",
+      "specializationId": "automation",
+      "icon": "⚡",
+      "color": "#d69e2e",
+      "order": 108,
+      "title": {
+        "ru": "Автоматизация и скрипты",
+        "uk": "Автоматизація та скрипти"
+      },
+      "description": {
+        "ru": "Автоматизация рутины на Python: файлы, CSV/JSON, регулярные выражения, планировщик, работа с API и уведомления.",
+        "uk": "Автоматизація рутини на Python: файли, CSV/JSON, регулярні вирази, планувальник, робота з API й повідомлення."
+      },
+      "courseIds": [],
+      "lessonIds": [
+        "py-a1",
+        "py-s2"
+      ]
+    },
+    {
+      "id": "route-discord-bots",
+      "kind": "specialization",
+      "specializationId": "discord-bots",
+      "icon": "💬",
+      "color": "#5865f2",
+      "order": 109,
+      "title": {
+        "ru": "Разработка Discord-ботов",
+        "uk": "Розробка Discord-ботів"
+      },
+      "description": {
+        "ru": "Боты на Node.js и Python: слэш-команды, события, кнопки, безопасное хранение токенов и хостинг.",
+        "uk": "Боти на Node.js і Python: слеш-команди, події, кнопки, безпечне зберігання токенів і хостинг."
+      },
+      "courseIds": [],
+      "lessonIds": [
+        "js-s2",
+        "py-s2"
+      ]
+    }
+  ]
+}

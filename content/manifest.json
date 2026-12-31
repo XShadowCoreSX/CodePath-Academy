@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "1.0.0",
+  "builtAt": "2026-12-31T04:53:02.757Z",
+  "aggregateHash": "4735fd9a7c242d6a1f722c3739103c6b422b0990b4251dcac7bc3cdbc35b8e80",
+  "files": [
+    {
+      "path": "catalog.json",
+      "size": 64107,
+      "sha256": "303cd1fdf47c6debd97ecf256aee45264ff8b412cabf9acb8c9718b44f5001d9"
+    },
+    {
+      "path": "glossary.json",
+      "size": 15998,
+      "sha256": "76575ebd282e1ba6fae0f9366baa76332d01eac6e1d586fb9ed55d671dd20adf"
+    },
+    {
+      "path": "index.json",
+      "size": 231725,
+      "sha256": "f07496404274c8b9a27828a355715e38592e7ce3758c0c3866c3b4d40562d23c"
+    },
+    {
+      "path": "lessons.json",
+      "size": 1638364,
+      "sha256": "731a80bbc7ccd001c29fbc3b5cddc8e81c94c96c9030d324688ba27a34131139"
+    },
+    {
+      "path": "projects.json",
+      "size": 35864,
+      "sha256": "e1f52ffae8ea924f5f34111c738a1d82029797da99753b778a842b4545f0cc19"
+    },
+    {
+      "path": "reference.json",
+      "size": 18256,
+      "sha256": "eae4e872ca788430b32ed79448283a2c92fe092ff4563bdd83542aaa24a9b7a8"
+    },
+    {
+      "path": "routes.json",
+      "size": 19928,
+      "sha256": "c770ec26e3e8939c1934118c509d6efb952416cb95a6c0b70c1f35fd3dcf029b"
+    },
+    {
+      "path": "source-status.json",
+      "size": 13564,
+      "sha256": "f42f14882e4149f112d3e967cd45a827f4ac2a2bc61c7822e390ef3bb258d82b"
+    },
+    {
+      "path": "sources.json",
+      "size": 34038,
+      "sha256": "ebe15327727a193242a88ac03e9ae3c441aacafe3015651b54e9e90d27329455"
+    }
+  ]
+}
