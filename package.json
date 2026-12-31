@@ -1,0 +1,72 @@
+{
+  "name": "codepath-academy",
+  "productName": "CodePath Academy",
+  "version": "1.0.0",
+  "description": "Многоязычная офлайн-платформа для изучения программирования и разработки игр",
+  "main": "src/main/main.js",
+  "author": "CodePath Academy",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "content:build": "node scripts/content/build-content.mjs",
+    "sources:check": "node scripts/check-sources.mjs",
+    "test": "node --test tests/unit/*.test.js",
+    "test:e2e": "node tests/e2e/smoke.mjs",
+    "test:all": "node scripts/run-all-tests.mjs",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --win nsis",
+    "icon": "node scripts/make-icon.mjs"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "playwright-core": "1.56.1"
+  },
+  "build": {
+    "appId": "org.codepath.academy",
+    "productName": "CodePath Academy",
+    "copyright": "CodePath Academy",
+    "asar": true,
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json",
+      "build/icon.ico"
+    ],
+    "extraResources": [
+      {
+        "from": "content",
+        "to": "content",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "CodePath-Academy-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "CodePath Academy",
+      "uninstallDisplayName": "CodePath Academy ${version}",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}

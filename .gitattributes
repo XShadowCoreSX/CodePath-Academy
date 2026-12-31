@@ -1,0 +1,14 @@
+# Текстовые файлы хранятся и выгружаются с переводами строк LF, чтобы SHA-256
+# файлов content/*.json совпадал с манифестом после клонирования на любой ОС.
+* text=auto eol=lf
+
+*.ico binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.exe binary
+*.dll binary
+*.zip binary
+*.7z binary
