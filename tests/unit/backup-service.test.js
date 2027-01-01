@@ -12,7 +12,7 @@ const { BackupService } = require('../../src/core/backup-service');
 
 function withBackup(fn) {
   const env = createEnv();
-  const backup = new BackupService({ db: env.db, userDataDir: env.tmp, content: env.content, appVersion: '1.0.0' });
+  const backup = new BackupService({ db: env.db, userDataDir: env.tmp, content: env.content, appVersion: '1.0.1' });
   try { return fn({ ...env, backup }); } finally { env.cleanup(); }
 }
 
@@ -27,8 +27,8 @@ test('создание копии и список: файл содержит в�
     assert.ok(res.backup.fileName.startsWith('backup-'));
     assert.equal(res.backup.note, 'перед экспериментами');
     assert.equal(res.backup.kind, 'manual');
-    assert.equal(res.backup.appVersion, '1.0.0');
-    assert.equal(res.backup.contentVersion, '1.0.0');
+    assert.equal(res.backup.appVersion, '1.0.1');
+    assert.equal(res.backup.contentVersion, '1.0.1');
     assert.equal(res.backup.corrupt, undefined);
     assert.equal(res.backups.length, 1);
 

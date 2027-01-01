@@ -93,7 +93,7 @@ export default {
               <div class="card-title">${icon('info', 18)}${esc(L(bi('О приложении', 'Про застосунок')))}</div>
               <div class="kv-list">
                 <div class="kv"><span>${esc(L(bi('Название', 'Назва')))}</span><b>CodePath Academy</b></div>
-                <div class="kv"><span>${esc(L(bi('Версия', 'Версія')))}</span><b>${esc(appInfo?.version || '1.0.0')}</b></div>
+                <div class="kv"><span>${esc(L(bi('Версия', 'Версія')))}</span><b>${esc(appInfo?.version || '1.0.1')}</b></div>
                 <div class="kv"><span>${esc(L(bi('Версия контента', 'Версія контенту')))}</span><b>${esc(store.info?.contentVersion || '—')}</b></div>
                 <div class="kv"><span>${esc(L(bi('Уроков в базе', 'Уроків у базі')))}</span><b>${store.index.length}</b></div>
                 <div class="kv"><span>Electron / Node.js</span><b>${esc(appInfo?.electron || '—')} / ${esc(appInfo?.node || '—')}</b></div>

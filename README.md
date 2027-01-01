@@ -49,7 +49,7 @@ npm start                # запустить приложение
 | `npm run test:all` | Модульные + e2e-тесты с общей сводкой |
 | `npm run icon` | Перегенерация `build/icon.ico` и `build/icon.png` |
 | `npm run pack` | Неупакованная сборка `dist/win-unpacked` (`electron-builder --dir`) |
-| `npm run dist` | Сборка установщика NSIS: `dist/CodePath-Academy-Setup-1.0.0.exe` |
+| `npm run dist` | Сборка установщика NSIS: `dist/CodePath-Academy-Setup-1.0.1.exe` |
 
 ## Структура проекта
 
@@ -107,7 +107,7 @@ CodePathAcademy/
 npm run dist
 ```
 
-Результат: `dist/CodePath-Academy-Setup-1.0.0.exe` (NSIS, x64, установка для текущего пользователя без прав администратора, можно выбрать папку, создаются ярлыки на рабочем столе и в меню «Пуск», данные пользователя при удалении не удаляются). Рядом создаётся `dist/win-unpacked/` с распакованным приложением и `resources/content/`.
+Результат: `dist/CodePath-Academy-Setup-1.0.1.exe` (NSIS, x64, установка для текущего пользователя без прав администратора, можно выбрать папку, создаются ярлыки на рабочем столе и в меню «Пуск», данные пользователя при удалении не удаляются). Рядом создаётся `dist/win-unpacked/` с распакованным приложением и `resources/content/`.
 
 ## Документация
 

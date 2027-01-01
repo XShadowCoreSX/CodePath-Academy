@@ -1,8 +1,8 @@
 # Состояние проекта CodePath Academy
 
 **Дата обновления:** 01.01.2027
-**Версия приложения:** 1.0.0
-**Версия контента:** 1.0.0 (schemaVersion 1, `aggregateHash=3e1d37bed9e2702ae61d50d2d7635cfbc4ffc39dafb72fdb81d0fe5da523a2fe`, `builtAt=2027-01-01T06:12:03.131Z`, 9 файлов манифеста, 2 072 114 байт)
+**Версия приложения:** 1.0.1
+**Версия контента:** 1.0.1 (schemaVersion 1, `aggregateHash=0f41dea921aca2cdc7a867e005d0e3b5607cd3ffb454ebc27e9c8bbb2f7ae446`, `builtAt=2027-01-01T19:06:14.077Z`, 9 файлов манифеста, 2 072 114 байт)
 **Рабочая папка:** `CodePathAcademy` (корень репозитория; локальный путь зависит от машины)
 
 ## 1. Статус готовности
@@ -13,12 +13,12 @@
 | Переводы RU/UK | ✅ Готов | Все тексты двуязычны; теория 20 общих тем и 49 не-core уроков переведена на украинский; аудит LanguageTool + сканеры 01.01.2027, реальные ошибки исправлены, скан UK-текстов — 0 русских слов |
 | Бэкенд (main/core) | ✅ Готов | 7 сервисов ядра + БД SQLite + IPC (40 каналов) |
 | Интерфейс (renderer) | ✅ Готов | 17 страниц, RU/UK, тёмная/светлая темы, поиск, адаптивная вёрстка; подсказки к типичным ошибкам запуска |
-| Модульные тесты | ✅ 63/63 | `npm test` (01.01.2027, 28.2 с) |
-| E2E smoke (Electron) | ✅ 19/19 | `npm run test:e2e` (01.01.2027, 108.7 с) |
+| Модульные тесты | ✅ 63/63 | `npm test` (01.01.2027, 27.2 с) |
+| E2E smoke (Electron) | ✅ 19/19 | `npm run test:e2e` (01.01.2027, 111.2 с) |
 | Реальные запуски всех уроков | ✅ 149/149 | 6 сред (C#, C++, Java, JavaScript, Python, GDScript), портативные инструменты во временной папке; 01.01.2027 — 149 PASS, 0 FAIL |
 | Источники | ✅ 59/59 доступны | Реальная проверка 30.12.2026 14:49 UTC (HTTP 200); повторно не проверялись |
-| Сборка установщика | ⚠️ Отстаёт от кода | `dist/CodePath-Academy-Setup-1.0.0.exe` (122 225 678 байт, SHA-256 `b5d1b4c39eb360231a4fe5d5584d574c63dcbbb97ba0b34c41c72636c543e111`) собран 31.12.2026 из коммита `0052b6f` и **не содержит исправлений 01.01.2027**; нужна пересборка `npm run dist` и обновление релиза |
-| Проверка установщика | ✅ Выполнена (31.12.2026) | Тихая установка в отдельную папку, запуск установленного exe (интерфейс, контент, целостность 9/9, страница «Офлайн-материалы», запреты IPC), удаление; ярлыки и папка удалены |
+| Сборка установщика | ✅ Готов | `dist/CodePath-Academy-Setup-1.0.1.exe` (122 227 647 байт, SHA-256 `02684ff3c0bd5dee317c53bf2d3067971f81f435ffd3716d42609cef04e41fc7`), `dist/win-unpacked/`; ассет релиза GitHub `v1.0.1` заменён на эту сборку |
+| Проверка установщика | ✅ Выполнена (01.01.2027) | Тихая установка в отдельную папку, запуск установленного exe 1.0.1 (интерфейс, версия 1.0.1, контент 1.0.1, целостность 9/9, страница «Офлайн-материалы», запреты IPC), удаление; ярлыки и папка удалены |
 | Документация | ✅ Готов | README, docs/USER_GUIDE, ARCHITECTURE, CONTENT_FORMAT, SECURITY, TOOLS, PROJECT_STATE, CHANGELOG, TEST_RESULTS |
 
 ## 2. Что реализовано
@@ -61,20 +61,20 @@
 
 Подробно — в [TEST_RESULTS.md](TEST_RESULTS.md).
 
-- `npm test` — **63/63** модульных теста (28.2 с, финальный прогон 01.01.2027 в составе `test:all`).
-- `npm run test:e2e` — **19/19** сценариев в реальном Electron (108.7 с).
-- `npm run test:all` — обе группы пройдены, `PASS` (exit 0); лог `test-all-final.txt` во временной папке.
+- `npm test` — **63/63** модульных теста (27.2 с, финальный прогон 01.01.2027 для версии 1.0.1 в составе `test:all`).
+- `npm run test:e2e` — **19/19** сценариев в реальном Electron (111.2 с).
+- `npm run test:all` — обе группы пройдены, `PASS` (exit 0); лог `test-all-101.txt` во временной папке.
 - Все уроки на реальных средах выполнения (`verify-runtimes.cjs all`, 01.01.2027, портативные .NET SDK 10.0.405, GCC 16.2.0, Temurin 21.0.13.1, Godot 4.8-stable, Node.js 26.15.1, Python 3.12.10 во временной папке): **149 запусков — 149 PASS, 0 FAIL** (C# 31/31, C++ 30/30, Java 27/27, JavaScript 30/30, Python 30/30, GDScript 1/1; временных папок после прогона — 0). Smoke-запуск в редакторе — 6/6 сред `ok`, exit 0, кириллица в UTF-8 верная.
   - Первый прогон: 149 запусков, 147 PASS, 2 FAIL — `cs-b2` (неверное ожидание теста t1, исправлено на `words=3 longest=fun`) и `java-i1` (локаль JVM на Windows, добавлены `-Duser.language=en -Duser.country=US`).
   - Попутно исправлены: изоляция `APPDATA`/`LOCALAPPDATA` (падал `dotnet build`), UTF-8 для C# (`EncodingInit.cs`), `--no-header` для Godot, подсказки `errorHint` для типичных ошибок.
 - `npm run sources:check` — **59/59** источников доступны (30.12.2026 14:49 UTC; снимок включён в сборку, повторно не запускался).
-- `npm run content:build` — exit 0; 9 файлов манифеста, `aggregateHash=3e1d37bed9e2702ae61d50d2d7635cfbc4ffc39dafb72fdb81d0fe5da523a2fe`, `builtAt=2027-01-01T06:12:03.131Z`.
-- `npm run dist` (31.12.2026) — установщик 122 225 678 байт и `win-unpacked` собраны; распакованное и установленное приложение запущены (Playwright-проба `probe-dist2.cjs`): интерфейс загрузился, целостность 9/9, `totalBytes=2071844`, страница «Офлайн-материалы» отображает размер и число файлов, `verifyIntegrity` с кнопки проходит, `system:showInFolder` вне `userData` и `system:openExternal` с `file://` отклоняются, `system:showInFolder` внутри `userData` возвращает `{ ok: true }`; тихая установка и удаление — exit 0, ярлыки и папка удалены. **Установщик не пересобирался после исправлений 01.01.2027.**
+- `npm run content:build` — exit 0; 9 файлов манифеста, `contentVersion=1.0.1`, `aggregateHash=0f41dea921aca2cdc7a867e005d0e3b5607cd3ffb454ebc27e9c8bbb2f7ae446`, `builtAt=2027-01-01T19:06:14.077Z`.
+- `npm run dist` (01.01.2027, версия 1.0.1) — установщик `CodePath-Academy-Setup-1.0.1.exe` 122 227 647 байт (SHA-256 `02684ff3…`) и `win-unpacked` собраны; распакованное и установленное приложение запущены (Playwright-проба `probe-dist2.cjs`): версия 1.0.1, целостность 9/9, `contentVersion=1.0.1`, `totalBytes=2072114`, страница «Офлайн-материалы» отображает размер и число файлов, `verifyIntegrity` с кнопки проходит, `system:showInFolder` вне `userData` и `system:openExternal` с `file://` отклоняются, `system:showInFolder` внутри `userData` возвращает `{ ok: true }`, итог `PROBE OK`; тихая установка и удаление — exit 0, ярлыки и папка удалены. Ассет релиза GitHub `v1.0.1` заменён на эту сборку.
 - Реальные запуски кода: все 6 сред (C#, C++, Java, JavaScript, Python, GDScript) проверены портативными инструментами; примеры-«smoke» в редакторе и все 149 практик-решений прошли (после исправлений `cs-b2`/`java-i1`).
 
 ## 4. Известные ограничения и риски
 
-1. **Установщик в релизе `v1.0.0` старше кода** — ассет `CodePath-Academy-Setup-1.0.0.exe` и `win-unpacked` собраны 31.12.2026 из коммита `0052b6f` и не включают исправления 01.01.2027; для их распространения нужно пересобрать `npm run dist` и обновить релиз.
+1. **Релиз GitHub:** актуальный релиз — `v1.0.1` с установщиком `CodePath-Academy-Setup-1.0.1.exe` (старый ассет 1.0.0 удалён из релиза); тег `v1.0.0` остался в репозитории на исходном коммите `0052b6f` и не является актуальным.
 2. **Версии инструментов у пользователя** могут отличаться от проверенных (.NET SDK 10.0.405, GCC 16.2.0, Temurin 21.0.13.1, Godot 4.8-stable, Node.js 26.15.1, Python 3.12.10). Возможны расхождения: старый .NET SDK < 6, отсутствие `--permission` в старом Node.js, другой формат вывода в новых версиях компиляторов. При отсутствии инструмента возвращается `runtime_missing` с инструкцией.
 3. **GDScript** проверен только в headless-режиме на Godot 4.8-stable (урок `godot-1`); редактор и C#-сборка Godot не проверялись.
 4. **Движки и игровые библиотеки** (Unity, Unreal Engine, Phaser, Pygame) как приложения не устанавливались и не запускались — проверялся только учебный код на C#, C++, JavaScript и Python.
@@ -90,7 +90,7 @@
 CodePathAcademy/
 ├─ build/               icon.ico, icon.png
 ├─ content/             10 JSON-файлов (9 контентных, включая source-status.json, + manifest.json)
-├─ dist/                CodePath-Academy-Setup-1.0.0.exe, win-unpacked/, builder-debug.yml, blockmap (локально, не в git)
+├─ dist/                CodePath-Academy-Setup-1.0.1.exe, win-unpacked/, builder-debug.yml, blockmap, latest.yml (локально, не в git)
 ├─ docs/                USER_GUIDE, ARCHITECTURE, CONTENT_FORMAT, SECURITY, TOOLS
 ├─ scripts/
 │  ├─ content/          build-content.mjs, lib.mjs, catalog.mjs, core-*.mjs, lang-*.mjs, gamedev-*.mjs, extras.mjs, sources.mjs, theory-uk.mjs
@@ -115,5 +115,5 @@ CodePathAcademy/
 1. Прочитайте этот файл, [CHANGELOG.md](CHANGELOG.md) и [TEST_RESULTS.md](TEST_RESULTS.md).
 2. Перед изменениями контента — `npm run content:build`, затем `npm test`; для интерфейса — `npm run test:e2e` или `npm run test:all`.
 3. После изменения `sources.mjs` — `npm run sources:check` (обновляет статусы и отчёты).
-4. После исправлений 01.01.2027 — пересобрать `npm run dist`, проверить `dist/win-unpacked` (целостность контента, запуск, страница «Офлайн-материалы») и обновить ассет релиза `v1.0.0` или выпустить новую версию.
+4. Для новой версии — поднять `version` в `package.json`/`package-lock.json` и `CONTENT_VERSION` в `build-content.mjs`, выполнить `npm run content:build`, `npm run test:all`, затем `npm run dist`, проверить `dist/win-unpacked` (целостность контента, запуск, версия, страница «Офлайн-материалы»), установить/удалить установщик и обновить релиз GitHub (тег, название, описание, ассет).
 5. Для повторной проверки уроков на реальных средах — развернуть портативные инструменты во временную папку и прогнать `verify-runtimes.cjs all` (или аналогичный harness), обновить TEST_RESULTS.md.

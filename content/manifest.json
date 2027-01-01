@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "1.0.0",
-  "builtAt": "2027-01-01T06:12:03.131Z",
-  "aggregateHash": "3e1d37bed9e2702ae61d50d2d7635cfbc4ffc39dafb72fdb81d0fe5da523a2fe",
+  "contentVersion": "1.0.1",
+  "builtAt": "2027-01-01T19:06:14.077Z",
+  "aggregateHash": "0f41dea921aca2cdc7a867e005d0e3b5607cd3ffb454ebc27e9c8bbb2f7ae446",
   "files": [
     {
       "path": "catalog.json",
       "size": 64113,
-      "sha256": "92294198402dd7fcaafa92ac4a6b23098050be4636169e6a74c40cd0839b1eb2"
+      "sha256": "617a89eaea478c52869dbedfc40444d8efb9bb4fb1f7b3478f8f5d6a8dfa5e21"
     },
     {
       "path": "glossary.json",
@@ -17,12 +17,12 @@
     {
       "path": "index.json",
       "size": 231759,
-      "sha256": "56a5d53663b838b0ac5d2f7b27fe2015327b35e26297e639847f221956aed187"
+      "sha256": "dec4e8472b8dd100e1b7c12b3ca9be604235966aacb5aa038c892f012f693a14"
     },
     {
       "path": "lessons.json",
       "size": 1638578,
-      "sha256": "9944c5c3e2f9a95e71a5415adb73f4e4f43d5980dfff75b3c68fce528d2ee9fe"
+      "sha256": "84d3a4137fe1bab0d53016a072bf33568ea1d6515732f2b0c7b1b4ccb9a1abd5"
     },
     {
       "path": "projects.json",

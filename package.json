@@ -1,7 +1,7 @@
 {
   "name": "codepath-academy",
   "productName": "CodePath Academy",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Многоязычная офлайн-платформа для изучения программирования и разработки игр",
   "main": "src/main/main.js",
   "author": "CodePath Academy",

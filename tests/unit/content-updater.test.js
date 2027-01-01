@@ -80,7 +80,7 @@ test('validateManifest отклоняет опасные и некорректн
 test('полный цикл: проверка → загрузка → SHA-256 → активация → откат', async () => {
   await withUpdater(async ({ tmp, content, db, updater }) => {
     assert.equal(content.info().source, 'bundled');
-    assert.equal(content.info().contentVersion, '1.0.0');
+    assert.equal(content.info().contentVersion, '1.0.1');
     assert.equal(updater.getUpdateInfo().canRollback, false);
     assert.deepEqual(updater.getUpdateInfo().packages, []);
 
@@ -92,7 +92,7 @@ test('полный цикл: проверка → загрузка → SHA-256 �
     const res = await u2.check(pkgDir);
     assert.equal(res.ok, true, JSON.stringify(res));
     assert.equal(res.updated, true);
-    assert.equal(res.previousVersion, '1.0.0');
+    assert.equal(res.previousVersion, '1.0.1');
     assert.equal(res.manifestVersion, '1.1.0');
     assert.equal(res.info.source, 'update');
     assert.equal(res.info.contentVersion, '1.1.0');
@@ -129,7 +129,7 @@ test('полный цикл: проверка → загрузка → SHA-256 �
     const rollback = u2.rollback();
     assert.equal(rollback.ok, true);
     assert.equal(rollback.info.source, 'bundled');
-    assert.equal(rollback.info.contentVersion, '1.0.0');
+    assert.equal(rollback.info.contentVersion, '1.0.1');
     assert.equal(content.info().source, 'bundled');
     assert.equal(u2.getUpdateInfo().canRollback, false);
     assert.equal(u2.rollback().error, 'no_update');

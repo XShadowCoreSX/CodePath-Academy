@@ -30,7 +30,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..', '..');
 const CONTENT_DIR = path.join(ROOT, 'content');
 const SCHEMA_VERSION = 1;
-const CONTENT_VERSION = '1.0.0';
+const CONTENT_VERSION = '1.0.1';
 const EXPECTED_CORE = 20;
 const EXPECTED_GAMEDEV = 10;
 
