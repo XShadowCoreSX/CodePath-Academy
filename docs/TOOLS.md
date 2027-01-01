@@ -8,10 +8,10 @@ CodePath Academy **не устанавливает** компиляторы, и�
 | --- | --- | --- | --- |
 | **C#** | .NET SDK 6+ (рекомендуется актуальная LTS) | `dotnet` | `dotnet build` → `dotnet out/App.dll` |
 | **C++** | GCC (MinGW-w64) или Clang/LLVM + CMake (желательно) | `g++` **или** `clang++` | `g++ -std=c++17 -O2 -pthread -o app.exe main.cpp` → `app.exe` |
-| **Java** | JDK 17+ (например, Temurin, Oracle JDK) | `javac`, `java` | `javac -encoding UTF-8 Main.java` → `java ... Main` |
+| **Java** | JDK 17+ (например, Temurin, Oracle JDK) | `javac`, `java` | `javac -encoding UTF-8 Main.java` → `java -Dfile.encoding=UTF-8 -Duser.language=en -Duser.country=US -cp <dir> Main` |
 | **JavaScript** | Node.js 22+ (проверено на 26.15.1; нужна поддержка `--permission`) | `node` | `node --permission --allow-fs-read=<dir> --allow-fs-write=<dir> solution.js` |
 | **Python** | Python 3.10+ (проверено на 3.12.10) | `python`, `py -3` или `python3` | `python -I -X utf8 solution.py` |
-| **GDScript** (движок Godot) | Godot 4.x (консольный или обычный бинарник в `PATH`) | `godot` (необязателен) | `godot --headless --path <dir> --script solution.gd` |
+| **GDScript** (движок Godot) | Godot 4.x (консольный или обычный бинарник в `PATH`) | `godot` (необязателен) | `godot --headless --no-header --path <dir> --script solution.gd` |
 
 Дополнительно для C++ проверяется `cmake` (необязателен: приложение компилирует примеры напрямую `g++`/`clang++`, CMake нужен для полноценных проектов). Для GDScript без установленного Godot уроки теории, практики и тесты доступны, но запуск кода вернёт `runtime_missing`.
 
@@ -32,7 +32,9 @@ CodePath Academy **не устанавливает** компиляторы, и�
 
 - Скачайте .NET SDK с <https://dotnet.microsoft.com/download> (Windows x64 Installer).
 - После установки откройте новый терминал и проверьте: `dotnet --version`.
-- Приложение создаёт временный проект `App.csproj` с целевой платформой `net<major>.0` по мажорной версии установленного SDK (минимум `net6.0`) и собирает его в Release.
+- Приложение создаёт временный проект `App.csproj` с целевой платформой `net<major>.0` по мажорной версии установленного SDK (минимум `net6.0`) и собирает его в Release (проверено на .NET SDK 10.0.405, получается `net10.0`).
+- Вместе с `Program.cs` создаётся `EncodingInit.cs` с `[ModuleInitializer]`: он переключает `Console.InputEncoding` и `Console.OutputEncoding` на UTF-8 без BOM, чтобы кириллица в `stdin`/`stdout` не искажалась из-за кодовой страницы консоли Windows. Код `Program.cs`, написанный пользователем, не изменяется.
+- `APPDATA` и `LOCALAPPDATA` дочернего процесса указывают на подпапки временной рабочей папки (`.appdata`, `.localappdata`), поэтому `dotnet build` не падает без профиля (`Value cannot be null. (Parameter 'path1')`) и не пишет в реальный профиль пользователя.
 - Для проектов вне приложения (WPF, ASP.NET Core) понадобятся соответствующие шаблоны и рабочие нагрузки.
 
 ### C++ (GCC / Clang + CMake)
@@ -48,6 +50,7 @@ CodePath Academy **не устанавливает** компиляторы, и�
 - Установите JDK 17 или новее, например Eclipse Temurin (<https://adoptium.net/>) или Oracle JDK (<https://www.oracle.com/java/technologies/downloads/>), либо OpenJDK из <https://dev.java/download/>.
 - Проверка: `javac -version` и `java -version`.
 - Приложение компилирует `Main.java` в безымянном пакете; для Android-разработки понадобятся Android Studio и Android SDK (см. урок `java-s1`).
+- JVM запускается с `-Duser.language=en -Duser.country=US`: локаль по умолчанию фиксируется на en-US, поэтому `Scanner.nextDouble()` и `String.format` используют точку как десятичный разделитель независимо от языка Windows (иначе на русской/украинской локали ввод `2.5` даёт `InputMismatchException`).
 
 ### Node.js (JavaScript)
 
@@ -69,22 +72,25 @@ CodePath Academy **не устанавливает** компиляторы, и�
 - Приложение ищет в `PATH` команды `godot` или `godot4` (детектор запускает `godot --version` / `godot4 --version`). Официальный архив Godot для Windows содержит файлы с именами вида `Godot_v4.x-stable_win64.exe` и `Godot_v4.x-stable_win64_console.exe`, поэтому:
   - либо укажите в разделе «Инструменты» полный путь к исполняемому файлу Godot (подойдёт и консольный, и обычный бинарник) — этот путь проверяется первым;
   - либо переименуйте исполняемый файл в `godot.exe` и добавьте его папку в `PATH`.
-- Приложение вызывает `godot --headless --path <workdir> --script solution.gd`.
+- Приложение вызывает `godot --headless --no-header --path <workdir> --script solution.gd`. Флаг `--no-header` убирает баннер версии Godot из `stdout`, чтобы он не смешивался с выводом программы (флаг `--quiet` не подходит — он подавляет и `print()`).
 - Для C#-скриптов Godot нужна .NET-сборка Godot и .NET SDK; для C++ — GDExtension и компилятор.
-- **Ограничение:** запуск GDScript через Godot в среде сборки приложения не проверялся (Godot не был установлен); при отсутствии Godot возвращается `runtime_missing` с инструкцией. Без Godot доступны теория, примеры, практика (в виде кода) и тесты.
+- Запуск GDScript проверен на портативной сборке Godot 4.8-stable (`4.8.stable.official.6b1d9928d`): практика урока `godot-1` проходит все 3 теста. При отсутствии Godot возвращается `runtime_missing` с инструкцией; без Godot доступны теория, примеры, практика (в виде кода) и тесты.
 
 ## 4. Что реально проверено в среде сборки
 
-| Инструмент | Статус в среде сборки | Проверка |
-| --- | --- | --- |
-| Node.js `v26.15.1` | установлен | реальный запуск JavaScript в редакторе и практики `js-b1`, политика безопасности |
-| Python `3.12.10` | установлен | реальный запуск Python в редакторе, `stdin`, практика `py-b1`, общая тема `core-01` на Python и JavaScript |
-| .NET SDK (`dotnet`) | отсутствует | проверены конфигурация команд и тесты без запуска; реальная компиляция C# не выполнялась |
-| GCC/Clang/CMake | отсутствуют | проверены конфигурация команд, политика и тесты без запуска; реальная компиляция C++ не выполнялась |
-| JDK (`javac`/`java`) | отсутствует | проверены конфигурация команд и тесты без запуска; реальная компиляция Java не выполнялась |
-| Godot | отсутствует | проверены `runtime_missing` и инструкция; запуск GDScript не проверялся |
+Проверка 01.01.2027 выполнялась с **портативными инструментами** во временной папке `%TEMP%\opencode\tools\` (в систему ничего не устанавливалось и системные настройки не менялись; папка добавлена только в `PATH` процесса проверки):
 
-Подробности прогонов — в [TEST_RESULTS.md](../TEST_RESULTS.md). Если у вас установлены C#, C++, Java или Godot, проверьте запуск простого примера в редакторе и сообщите о проблемах — конфигурация команд находится в `src/core/execution-service.js` (`prepare`).
+| Инструмент | Версия | Проверка |
+| --- | --- | --- |
+| Node.js | `v26.15.1` | реальный запуск JavaScript: редактор, все практики-решения, `js-b1`, политика безопасности |
+| Python | `3.12.10` | реальный запуск Python: редактор, `stdin`, все практики-решения, `py-b1` |
+| .NET SDK (`dotnet`) | `10.0.405` | smoke-запуск в редакторе и все 30 практик-решений C# (в т. ч. `cs-b2`), кириллица в `stdin`/`stdout` |
+| GCC (`g++`, w64devkit) | `16.2.0` (w64devkit 2.12.1) | smoke-запуск в редакторе и все 30 практик-решений C++ |
+| CMake | `4.5.1` (в составе w64devkit; отдельно скачана `4.5.2`) | использовался как необязательный инструмент C++ |
+| JDK (`javac`/`java`) | Temurin `21.0.13.1+2` (OpenJDK 21.0.13.1 LTS) | smoke-запуск в редакторе и все 27 практик-решений Java (в т. ч. `java-i1` с дробным вводом) |
+| Godot | `4.8.stable.official.6b1d9928d` | запуск GDScript-решения `godot-1` (3/3 теста), чистый `stdout` без баннера |
+
+Инструменты ставились только для проверки; приложение по-прежнему ничего не устанавливает само. Подробности прогонов — в [TEST_RESULTS.md](../TEST_RESULTS.md). Если у вас установлены другие версии C#, C++, Java или Godot, проверьте запуск простого примера в редакторе — конфигурация команд находится в `src/core/execution-service.js` (`prepare`).
 
 ## 5. Если запуск не работает
 
@@ -95,5 +101,7 @@ CodePath Academy **не устанавливает** компиляторы, и�
 | `policy_violation` | Какое правило и строка указаны; в учебных заданиях нельзя использовать сеть, процессы, `eval`, абсолютные пути и опасные API (см. [SECURITY.md](SECURITY.md)) |
 | `timeout` | Бесконечный цикл или слишком большой ввод; уменьшите объём вычислений |
 | `output_limit` | Слишком много вывода; ограничьте печать |
-| Кириллица в выводе Python/Java искажена | Приложение запускает Python с `-X utf8`, Java с `-Dfile.encoding=UTF-8`; проверьте, что в коде используется корректная строка и что запуск идёт через приложение |
+| `ReferenceError: Console is not defined` (JavaScript) | JavaScript чувствителен к регистру: `console.log(...)` пишется с маленькой буквы. Приложение показывает эту подсказку под `stderr` само. Аналогичные подсказки есть для `print`/`Print` в Python, отступов Python, `Console`/`console` и `Console.log` в C#, `Console` в Java |
+| `InputMismatchException` при вводе дробного числа (Java) | Приложение запускает Java с локалью en-US (точка как разделитель); если в коде используется `Scanner` с другим разделителем, проверьте формат ввода в условии задания или задайте `Locale` явно |
+| Кириллица в выводе Python/Java/C# искажена | Приложение запускает Python с `-X utf8`, Java с `-Dfile.encoding=UTF-8`, а C# — с инициализатором `EncodingInit.cs` (UTF-8 для `Console`); проверьте, что в коде используется корректная строка и что запуск идёт через приложение |
 | Godot не найден | Укажите в разделе «Инструменты» полный путь к бинарнику Godot 4.x или переименуйте его в `godot.exe` и добавьте папку в `PATH`; для C#-скриптов нужна .NET-версия Godot |

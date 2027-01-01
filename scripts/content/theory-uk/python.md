@@ -49,7 +49,7 @@ class Point:
 
 ## Декоратори
 Декоратор — функція, що приймає функцію й повертає обгортку: `@timer
-def work(): ...`. Усередині обгортки використовуйте `functools.wraps(func)`, щоб зберегти ім’я та документацію. Декоратори з параметрами — це фабрика, що повертає декоратор. Стандартні корисні декоратори: `@staticmethod`, `@classmethod`, `@property`, `@functools.lru_cache`/`@cache` (мемоізація), `@dataclass`.
+def work(): ...`. Усередині обгортки використовуйте `functools.wraps(func)`, щоб зберегти ім’я та документацію. Декоратори з параметрами — це фабрика, що повертає декоратор. Стандартні корисні декоратори: `@staticmethod`, `@classmethod`, `@property`, `@functools.lru_cache`/`@cache` (мемоїзація), `@dataclass`.
 
 ## Контекстні менеджери
 Конструкція `with open(path, encoding="utf-8") as f:` гарантує закриття ресурсу навіть при винятку. Власний менеджер створюють через клас із `__enter__`/`__exit__` або через `contextlib.contextmanager` і `yield` у `try/finally`. `contextlib.suppress` ігнорує очікуваний виняток, `ExitStack` керує кількома ресурсами.

@@ -94,7 +94,7 @@ export default {
             <div class="row between top"><span class="stat-label">${esc(L(bi('Серия занятий', 'Серія занять')))}</span><span class="stat-ic warn">${icon('flame', 18)}</span></div>
             <div class="stat-val">${streak.current} <span class="stat-sub">${esc(L(bi('дн. подряд', 'дн. поспіль')))}</span></div>
             <div class="tiny faint mt-8">${esc(L(bi('Лучшая серия', 'Найкраща серія')))}: <b>${streak.longest}</b> · ${esc(L(bi('активных дней', 'активних днів')))}: <b>${streak.activeDays}</b></div>
-            <div class="tiny faint mt-4">${streak.todayActive ? esc(L(bi('Сегодня занятие уже было — серия сохранится до завтра.', 'Сьогодні заняття вже було — серія збережеться до завтра.'))) : esc(L(bi('Позанимайтесь сегодня, чтобы продлить серию.', 'Позанимайтеся сьогодні, щоб продовжити серію.')))}</div>
+            <div class="tiny faint mt-4">${streak.todayActive ? esc(L(bi('Сегодня занятие уже было — серия сохранится до завтра.', 'Сьогодні заняття вже було — серія збережеться до завтра.'))) : esc(L(bi('Позанимайтесь сегодня, чтобы продлить серию.', 'Позаймайтеся сьогодні, щоб продовжити серію.')))}</div>
           </div>
           <div class="card stat-card">
             <div class="row between top"><span class="stat-label">${esc(L(bi('Достижения', 'Досягнення')))}</span><span class="stat-ic good">${icon('trophy', 18)}</span></div>

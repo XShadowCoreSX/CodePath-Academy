@@ -12,7 +12,7 @@ Pygame — бібліотека SDL для Python. Встановлення у �
 `Surface` — прямокутне полотно з пікселями: `player_img = pygame.image.load("player.png").convert_alpha()`, `player_rect = player_img.get_rect(center=(400, 300))`. `Rect` зберігає `x, y, width, height` і методи `move`, `move_ip`, `collidepoint`, `colliderect`. Координати Pygame: `(0, 0)` — лівий верхній кут, вісь Y спрямована вниз. Для анімацій нарізають спрайт-лист через `sheet.subsurface(pygame.Rect(...))` або використовують `pygame.sprite.Sprite` і `pygame.sprite.Group`.
 
 ## Ввід і продуктивність
-Стан клавіш зручно зберігати в множині: `pressed = set()`; за `KEYDOWN` додавати `event.key`, за `KEYUP` видаляти. Тоді рух опитується щокадру і не залежить від частоти автоповтору. Для стрільби використовуйте `pygame.time.set_timer` або кулдаун за часом. Уникайте `pygame.transform.scale` щокадру — масштабуйте зображення заздалегідь. У CodePath Academy приклади pygame не запускаються без встановленого пакета, але практична логіка руху й колізій виконується на чистому Python.
+Стан клавіш зручно зберігати в множині: `pressed = set()`; за `KEYDOWN` додавати `event.key`, за `KEYUP` видаляти. Тоді рух опитується кожного кадру і не залежить від частоти автоповтору. Для стрільби використовуйте `pygame.time.set_timer` або кулдаун за часом. Уникайте `pygame.transform.scale` кожного кадру — масштабуйте зображення заздалегідь. У CodePath Academy приклади pygame не запускаються без встановленого пакета, але практична логіка руху й колізій виконується на чистому Python.
 
 === pygame-2 ===
 ## Sprite і Group

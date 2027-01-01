@@ -36,6 +36,84 @@ const normalizeOutput = (text) => String(text ?? '')
   .replace(/[ \t]+$/gm, '')
   .replace(/\n+$/, '');
 
+// Понятные подсказки к типичным ошибкам новичков (например, Console is not defined).
+// Возвращается { id, ru, uk } или null; язык выбирает интерфейс по настройке.
+const ERROR_HINTS = [
+  {
+    id: 'js-console-case',
+    runtime: 'javascript',
+    re: /ReferenceError:\s*Console is not defined|TypeError:\s*console\.(?:Log|Warn|Error|Info) is not a function/,
+    ru: 'JavaScript чувствителен к регистру: функция записывается console.log — с маленькой буквы, а не Console.log.',
+    uk: 'JavaScript чутливий до регістру: функція записується console.log — з малої літери, а не Console.log.',
+  },
+  {
+    id: 'js-print',
+    runtime: 'javascript',
+    re: /ReferenceError:\s*print is not defined/,
+    ru: 'В Node.js нет функции print: для вывода используйте console.log(...).',
+    uk: 'У Node.js немає функції print: для виводу використовуйте console.log(...).',
+  },
+  {
+    id: 'py-print-case',
+    runtime: 'python',
+    re: /NameError:\s*name 'Print' is not defined/,
+    ru: 'Python чувствителен к регистру: функция записывается print — с маленькой буквы, со скобками: print("текст").',
+    uk: 'Python чутливий до регістру: функція записується print — з малої літери, із дужками: print("текст").',
+  },
+  {
+    id: 'py-print-parens',
+    runtime: 'python',
+    re: /SyntaxError:\s*Missing parentheses in call to 'print'/,
+    ru: 'В Python 3 print — функция: пишите print("текст") со скобками.',
+    uk: 'У Python 3 print — функція: пишіть print("текст") із дужками.',
+  },
+  {
+    id: 'py-indentation',
+    runtime: 'python',
+    re: /IndentationError:/,
+    ru: 'Проверьте отступы: в Python они задают блоки кода (обычно 4 пробела) и должны совпадать внутри блока.',
+    uk: 'Перевірте відступи: у Python вони задають блоки коду (зазвичай 4 пробіли) і мають збігатися всередині блоку.',
+  },
+  {
+    id: 'cs-console-case',
+    runtime: 'csharp',
+    re: /error CS0103:[^\n]*'console' does not exist/,
+    ru: 'C# чувствителен к регистру: класс Console пишется с большой буквы — Console.WriteLine(...).',
+    uk: 'C# чутливий до регістру: клас Console пишеться з великої літери — Console.WriteLine(...).',
+  },
+  {
+    id: 'cs-console-namespace',
+    runtime: 'csharp',
+    re: /error CS0103:[^\n]*'Console' does not exist/,
+    ru: 'Класс Console находится в пространстве имён System: добавьте using System; в начало файла.',
+    uk: 'Клас Console розташований у просторі імен System: додайте using System; на початок файлу.',
+  },
+  {
+    id: 'cs-console-log',
+    runtime: 'csharp',
+    re: /'Console' does not contain a definition for 'log'/i,
+    ru: 'В C# у класса Console нет метода log: для вывода используйте Console.WriteLine(...).',
+    uk: 'У C# клас Console не має методу log: для виводу використовуйте Console.WriteLine(...).',
+  },
+  {
+    id: 'java-console',
+    runtime: 'java',
+    re: /(?:cannot find symbol|не удается найти символ|не вдається знайти символ)[\s\S]{0,300}\b(?:Console|console)\b/,
+    ru: 'В Java нет класса Console: для вывода используйте System.out.println(...).',
+    uk: 'У Java немає класу Console: для виводу використовуйте System.out.println(...).',
+  },
+];
+
+function errorHint(runtime, text) {
+  const s = String(text ?? '');
+  if (!s) return null;
+  const rt = normalizeRuntime(runtime);
+  for (const hint of ERROR_HINTS) {
+    if (hint.runtime === rt && hint.re.test(s)) return { id: hint.id, ru: hint.ru, uk: hint.uk };
+  }
+  return null;
+}
+
 function makeEnv(workdir) {
   const keep = ['SystemRoot', 'windir', 'PATH', 'Path', 'PATHEXT', 'ComSpec', 'OS', 'NUMBER_OF_PROCESSORS', 'PROCESSOR_ARCHITECTURE', 'ProgramFiles', 'ProgramFiles(x86)', 'ProgramData', 'CommonProgramFiles'];
   const env = {};
@@ -47,6 +125,16 @@ function makeEnv(workdir) {
   env.TMPDIR = workdir;
   env.HOME = workdir;
   env.USERPROFILE = workdir;
+  // .NET SDK (NuGet) и Godot ищут каталоги приложения в APPDATA/LOCALAPPDATA:
+  // без них `dotnet build` падает с «Value cannot be null. (Parameter 'path1')»,
+  // а Godot писал бы пользовательские данные в реальный профиль. Направляем их
+  // во временную рабочую папку, которая удаляется после запуска.
+  env.APPDATA = path.join(workdir, '.appdata');
+  env.LOCALAPPDATA = path.join(workdir, '.localappdata');
+  try {
+    fs.mkdirSync(env.APPDATA, { recursive: true });
+    fs.mkdirSync(env.LOCALAPPDATA, { recursive: true });
+  } catch { /* ignore: каталоги создаст сам процесс, если ему это нужно */ }
   env.LANG = 'en_US.UTF-8';
   env.LC_ALL = 'en_US.UTF-8';
   env.PYTHONIOENCODING = 'utf-8';
@@ -218,7 +306,10 @@ class ExecutionService {
       const java = tool('java');
       write('Main.java', code);
       const build = { exe: javac.path || javac.command, args: [...baseArgs(javac), '-encoding', 'UTF-8', 'Main.java'], timeoutMs: COMPILE_TIMEOUTS.java };
-      const run = { exe: java.path || java.command, args: [...baseArgs(java), '-Dfile.encoding=UTF-8', '-Dsun.stdout.encoding=UTF-8', '-Dsun.stderr.encoding=UTF-8', '-cp', workdir, 'Main'] };
+      // user.language/user.country задают локаль по умолчанию: иначе на Windows с
+      // русской/украинской локалью Scanner.nextDouble() и String.format ждут запятую
+      // вместо точки, и учебные примеры с «2.5» падают с InputMismatchException.
+      const run = { exe: java.path || java.command, args: [...baseArgs(java), '-Dfile.encoding=UTF-8', '-Duser.language=en', '-Duser.country=US', '-Dsun.stdout.encoding=UTF-8', '-Dsun.stderr.encoding=UTF-8', '-cp', workdir, 'Main'] };
       return { ok: true, runtime: rt, build, run };
     }
     if (rt === 'csharp') {
@@ -242,6 +333,31 @@ class ExecutionService {
 `;
       write('App.csproj', csproj);
       write('Program.cs', code);
+      // При перенаправленном вводе/выводе .NET на Windows использует кодовую
+      // страницу консоли (OEM), а не UTF-8: кириллица в Console.ReadLine/WriteLine
+      // превращалась бы в «кракозябры». Module initializer выполняется до Main
+      // и переключает потоки на UTF-8, не меняя пользовательский код.
+      write('EncodingInit.cs', `using System;
+using System.Text;
+using System.Runtime.CompilerServices;
+
+internal static class __CpaEncodingInit
+{
+    [ModuleInitializer]
+    internal static void Init()
+    {
+        try
+        {
+            Console.InputEncoding = new UTF8Encoding(false);
+            Console.OutputEncoding = new UTF8Encoding(false);
+        }
+        catch
+        {
+            // Если перенаправление недоступно, оставляем кодировку по умолчанию.
+        }
+    }
+}
+`);
       const exe = dotnet.path || dotnet.command;
       const build = { exe, args: [...baseArgs(dotnet), 'build', 'App.csproj', '-c', 'Release', '-o', 'out', '--nologo', '-v', 'q', '/p:UseSharedCompilation=false', '/p:RestoreIgnoreFailedSources=true'], timeoutMs: COMPILE_TIMEOUTS.csharp };
       const run = { exe, args: [...baseArgs(dotnet), path.join(workdir, 'out', 'App.dll')] };
@@ -252,8 +368,10 @@ class ExecutionService {
       write('project.godot', '[application]\nconfig/name="CodePathRun"\n');
       write('solution.gd', code);
       const exe = godot.path || godot.command;
-      const run = { exe, args: [...baseArgs(godot), '--headless', '--path', workdir, '--script', 'solution.gd'] };
-      return { ok: true, runtime: rt, build: null, run, note: 'Запуск GDScript через установленный Godot не проверялся в среде сборки приложения.' };
+      // --no-header убирает баннер версии Godot из stdout, иначе он попадал бы
+      // в вывод программы и ломал сравнение с ожидаемым результатом тестов.
+      const run = { exe, args: [...baseArgs(godot), '--headless', '--no-header', '--path', workdir, '--script', 'solution.gd'] };
+      return { ok: true, runtime: rt, build: null, run, note: null };
     }
     return { ok: false, missing: true, runtime: rt, missingTools: [], requiredTools: [], alternativeTools: [] };
   }
@@ -281,7 +399,7 @@ class ExecutionService {
           const c = await runChild(prep.build.exe, prep.build.args, { cwd: workdir, timeoutMs: prep.build.timeoutMs, outputLimit: COMPILE_OUTPUT_LIMIT });
           compile = { ...c, output: normalizeOutput(`${c.stdout}${c.stderr ? `\n${c.stderr}` : ''}`) };
           if (c.status !== 'ok' || c.exitCode !== 0) {
-            return { status: 'compile_error', runtime: rt, stdout: '', stderr: compile.output, compile, exitCode: c.exitCode, durationMs: Date.now() - started };
+            return { status: 'compile_error', runtime: rt, stdout: '', stderr: compile.output, compile, exitCode: c.exitCode, durationMs: Date.now() - started, hint: errorHint(rt, compile.output) };
           }
         }
         const limit = Math.min(30000, Math.max(1000, Number(timeoutMs) || DEFAULT_TIMEOUTS[rt] || 10000));
@@ -290,6 +408,7 @@ class ExecutionService {
         return {
           status, runtime: rt, stdout: normalizeOutput(run.stdout), stderr: normalizeOutput(run.stderr), exitCode: run.exitCode, durationMs: Date.now() - started,
           compile: compile ? { ok: true, durationMs: compile.durationMs } : null, note: prep.note || null,
+          hint: errorHint(rt, run.stderr),
         };
       } catch (error) {
         return { status: 'error', runtime: rt, stdout: '', stderr: String(error && error.message ? error.message : error), exitCode: null, durationMs: Date.now() - started };
@@ -330,7 +449,7 @@ class ExecutionService {
           compile = { ok: c.status === 'ok' && c.exitCode === 0, output: truncate(`${c.stdout}${c.stderr ? `\n${c.stderr}` : ''}`.trim(), 8000), durationMs: c.durationMs, status: c.status, exitCode: c.exitCode };
           if (!compile.ok) {
             const rec = this.progress.recordSubmission({ lessonId, language: runtime, code, status: 'compile_error', passed: 0, total: tests.length, durationMs: Date.now() - started });
-            return { ...base, status: 'compile_error', compile, stderr: compile.output, exitCode: c.exitCode, durationMs: Date.now() - started, progress: rec.progress, newlyUnlocked: rec.newlyUnlocked };
+            return { ...base, status: 'compile_error', compile, stderr: compile.output, exitCode: c.exitCode, durationMs: Date.now() - started, progress: rec.progress, newlyUnlocked: rec.newlyUnlocked, hint: errorHint(runtime, compile.output) };
           }
         }
         const limit = DEFAULT_TIMEOUTS[runtime] || 10000;
@@ -346,6 +465,7 @@ class ExecutionService {
             passed, runStatus, exitCode: run.exitCode,
             expected: truncate(expected, 2000), actual: truncate(actualRaw, 2000), stderr: truncate(run.stderr, 1500),
             timedOut: run.timedOut, outputExceeded: run.outputExceeded, durationMs: run.durationMs,
+            hint: errorHint(runtime, run.stderr),
           });
         }
         const passedCount = results.filter((r) => r.passed).length;
@@ -364,4 +484,4 @@ class ExecutionService {
   }
 }
 
-module.exports = { ExecutionService, runChild, normalizeOutput, DEFAULT_TIMEOUTS };
+module.exports = { ExecutionService, runChild, normalizeOutput, errorHint, DEFAULT_TIMEOUTS };

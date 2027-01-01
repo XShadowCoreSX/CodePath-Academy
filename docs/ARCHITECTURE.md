@@ -158,7 +158,7 @@
 
 ## 5. Тестовый контур
 
-- `tests/unit/*.test.js` — модульные тесты на `node --test` (62 теста): `content`, `database`, `progress-service`, `backup-service`, `content-updater`, `execution`, `sandbox-policy`, `i18n`.
+- `tests/unit/*.test.js` — модульные тесты на `node --test` (63 теста): `content`, `database`, `progress-service`, `backup-service`, `content-updater`, `execution`, `sandbox-policy`, `i18n`.
 - `tests/e2e/smoke.mjs` — запускает собранный/исходный Electron с временной папкой `CODEPATH_USER_DATA`, управляет окном через `playwright-core` (`_electron.launch`) и проходит 19 сценариев (онбординг, 29 адресов разделов/маршрутов, урок, практика, квиз, общие темы, редактор, тренажёр, свои маршруты, проекты, поиск, инструменты, офлайн/бэкапы/обновление, настройки, сброс).
 - `scripts/run-all-tests.mjs` — запускает модульные и e2e-тесты, печатает сводку и возвращает ненулевой код при падении.
 - `scripts/check-sources.mjs` — реальная HTTP-проверка источников и генерация `SOURCES.md`, `SOURCE_STATUS.md`, `content/source-status.json`.

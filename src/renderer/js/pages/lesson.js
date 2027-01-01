@@ -79,7 +79,7 @@ function missingToolsHtml(res) {
 function policyHtml(policy) {
   const list = (policy?.violations || []).map((v) => `<li><code>${esc(v.rule)}</code>${v.line ? ` (${esc(L(bi('строка', 'рядок')))} ${esc(String(v.line))})` : ''}: <code>${esc(v.snippet || '')}</code></li>`).join('');
   return `<div class="alert bad mt-12">${icon('alert', 18)}<div class="grow"><div class="bold">${esc(L(bi('Код отклонён статической проверкой безопасности', 'Код відхилено статичною перевіркою безпеки')))}</div>
-    <div class="small mt-4">${esc(L(bi('Учебный запуск запрещает потенциально опасные операции: работу с сетью, запуск других процессов, доступ к файлам за пределами временной папки, динамическое исполнение кода и т. п. Подробности — в docs/SECURITY.md.', 'Навчальний запуск забороняє потенційно небезпечні операції: роботу з мережею, запуск інших процесів, доступ до файлів поза тимчасовою папкою, динамічне виконання коду тощо. Подробиці — у docs/SECURITY.md.')))}</div>
+    <div class="small mt-4">${esc(L(bi('Учебный запуск запрещает потенциально опасные операции: работу с сетью, запуск других процессов, доступ к файлам за пределами временной папки, динамическое исполнение кода и т. п. Подробности — в docs/SECURITY.md.', 'Навчальний запуск забороняє потенційно небезпечні операції: роботу з мережею, запуск інших процесів, доступ до файлів поза тимчасовою текою, динамічне виконання коду тощо. Подробиці — у docs/SECURITY.md.')))}</div>
     ${list ? `<ul class="mt-8 small selectable">${list}</ul>` : ''}</div></div>`;
 }
 
@@ -495,6 +495,7 @@ export default {
         host.innerHTML = `<div class="result-box bad">
           <div class="result-head">${icon('alert', 18)}<div class="grow"><div class="bold">${esc(L(bi('Ошибка компиляции', 'Помилка компіляції')))}</div><div class="small muted">${esc(langLabel(runtime))} · ${(res.durationMs / 1000).toFixed(1)} ${esc(L(bi('с', 'с')))}</div></div><span class="chip bad">${esc(statusLabel(res.status))}</span></div>
           <pre class="out-pre selectable">${esc(res.stderr || res.compile?.output || '')}</pre>
+          ${res.hint ? `<div class="alert info mt-8">${icon('info', 16)}<div class="selectable">${esc(L(bi(res.hint.ru, res.hint.uk)))}</div></div>` : ''}
         </div>`;
         return;
       }
@@ -519,6 +520,7 @@ export default {
             <div class="test-io"><div class="test-io-label">${esc(L(bi('Ожидалось', 'Очікувалося')))}</div><pre class="out-pre">${esc(r.expected)}</pre></div>
             <div class="test-io"><div class="test-io-label">${esc(L(bi('Получено', 'Отримано')))}</div><pre class="out-pre ${r.actual === r.expected ? '' : 'diff'}">${esc(r.actual === '' ? L(bi('(пустой вывод)', '(порожній вивід)')) : r.actual)}</pre></div>
             ${r.stderr ? `<div class="test-io"><div class="test-io-label">stderr</div><pre class="out-pre err">${esc(r.stderr)}</pre></div>` : ''}
+            ${r.hint ? `<div class="alert info mt-8">${icon('info', 16)}<div class="selectable">${esc(L(bi(r.hint.ru, r.hint.uk)))}</div></div>` : ''}
             ${r.timedOut ? `<div class="alert warn mt-8">${icon('clock', 16)}<div>${esc(L(bi('Программа не завершилась за отведённое время и была остановлена.', 'Програма не завершилася за відведений час і була зупинена.')))}</div></div>` : ''}
             ${r.outputExceeded ? `<div class="alert warn mt-8">${icon('alert', 16)}<div>${esc(L(bi('Программа вывела слишком много текста и была остановлена.', 'Програма вивела забагато тексту й була зупинена.')))}</div></div>` : ''}
           </div>`}
@@ -634,7 +636,7 @@ export default {
               <div id="practice-editor"></div>
             </div>
             <div id="practice-result"></div>
-            <div class="alert info">${icon('info', 16)}<div class="small">${esc(L(bi('Код запускается в отдельном процессе: временная папка, ограничение времени и объёма вывода, проверка опасных операций. stdin в тестах подаётся автоматически.', 'Код запускається в окремому процесі: тимчасова папка, обмеження часу й обсягу виводу, перевірка небезпечних операцій. stdin у тестах подається автоматично.')))}</div></div>
+            <div class="alert info">${icon('info', 16)}<div class="small">${esc(L(bi('Код запускается в отдельном процессе: временная папка, ограничение времени и объёма вывода, проверка опасных операций. stdin в тестах подаётся автоматически.', 'Код запускається в окремому процесі: тимчасова тека, обмеження часу й обсягу виводу, перевірка небезпечних операцій. stdin у тестах подається автоматично.')))}</div></div>
           </div>
         </div>`;
 
@@ -751,7 +753,7 @@ export default {
         const submit = bodyEl.querySelector('#quiz-submit');
         if (submit) submit.disabled = answered < quiz.length;
         const txt = bodyEl.querySelector('#quiz-progress-text');
-        if (txt) txt.textContent = answered < quiz.length ? L(bi(`Отвечено на ${answered} из ${quiz.length} вопросов`, `Відповіено на ${answered} з ${quiz.length} питань`)) : L(bi('Все вопросы отвечены — можно проверять.', 'Усі питання відповідені — можна перевіряти.'));
+        if (txt) txt.textContent = answered < quiz.length ? L(bi(`Отвечено на ${answered} из ${quiz.length} вопросов`, `Відповідено на ${answered} з ${quiz.length} питань`)) : L(bi('Все вопросы отвечены — можно проверять.', 'Усі питання мають відповіді — можна перевіряти.'));
       };
       bodyEl.querySelectorAll('.quiz-opt[data-q]').forEach((btn) => btn.addEventListener('click', () => {
         state.quizAnswers[btn.dataset.q] = Number(btn.dataset.opt);
@@ -831,7 +833,7 @@ export default {
             <div class="grow"><div class="bold">${esc(s.title)}</div><div class="small muted">${esc(s.docType || '')}${s.version ? ` · ${esc(s.version)}` : ''}${s.license ? ` · ${esc(L(bi('лицензия', 'ліцензія')))}: ${esc(s.license)}` : ''}</div><div class="tiny mono faint mt-4 selectable" style="word-break:break-all">${esc(s.url)}</div></div>
             <button type="button" class="btn sm" data-ext-url="${esc(s.url)}">${icon('external', 14)}${esc(t('common.open'))}</button>
           </div>`).join('')}</div>` : emptyState('link', L(bi('Источники не указаны', 'Джерела не вказано')))}
-          <div class="alert info mt-16">${icon('info', 16)}<div class="small">${esc(L(bi('Ссылки ведут на внешние сайты и требуют интернета: сами источники не входят в офлайн-пакет. Полный список с датой проверки доступности — на странице «Источники».', 'Посилання ведуть на зовнішні сайти й потребують інтернету: самі джерела не входять до офлайн-пакету. Повний список із датою перевірки доступності — на сторінці «Джерела».')))}</div></div>
+          <div class="alert info mt-16">${icon('info', 16)}<div class="small">${esc(L(bi('Ссылки ведут на внешние сайты и требуют интернета: сами источники не входят в офлайн-пакет. Полный список с датой проверки доступности — на странице «Источники».', 'Посилання ведуть на зовнішні сайти й потребують інтернету: самі джерела не входять до офлайн-пакета. Повний список із датою перевірки доступності — на сторінці «Джерела».')))}</div></div>
         </div>`;
       bodyEl.querySelectorAll('[data-ext-url]').forEach((btn) => btn.addEventListener('click', () => { api.system.openExternal(btn.dataset.extUrl).catch((error) => toast({ title: t('toast.error'), message: error.message || String(error), type: 'error' })); }));
     }
@@ -889,7 +891,7 @@ export default {
     drawFoot();
     drawBody();
 
-    setCopyLabel(L(bi('Копировать', 'Копировать')));
+    setCopyLabel(L(bi('Копировать', 'Копіювати')));
 
     return () => {
       state.disposed = true;

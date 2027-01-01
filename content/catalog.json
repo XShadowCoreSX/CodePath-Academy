@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "contentVersion": "1.0.0",
-  "builtAt": "2026-12-31T04:53:02.757Z",
+  "builtAt": "2027-01-01T06:12:03.131Z",
   "languages": [
     {
       "id": "csharp",
@@ -534,7 +534,7 @@
       "learnUrl": "https://phaser.io/learn",
       "installNote": {
         "ru": "Установите Node.js, создайте проект через npm и подключите пакет phaser. Для сборки используйте Vite.",
-        "uk": "Встановіть Node.js, створіть проєкт через npm і підключіть пакет phaser. Для збирання використовуйте Vite."
+        "uk": "Встановіть Node.js, створіть проєкт через npm і під’єднайте пакет phaser. Для збирання використовуйте Vite."
       }
     },
     {
@@ -998,7 +998,7 @@
       "learnUrl": "https://phaser.io/learn",
       "installNote": {
         "ru": "Установите Node.js, создайте проект через npm и подключите пакет phaser. Для сборки используйте Vite.",
-        "uk": "Встановіть Node.js, створіть проєкт через npm і підключіть пакет phaser. Для збирання використовуйте Vite."
+        "uk": "Встановіть Node.js, створіть проєкт через npm і під’єднайте пакет phaser. Для збирання використовуйте Vite."
       },
       "specIds": [
         "game-development-2d"

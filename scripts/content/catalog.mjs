@@ -144,7 +144,7 @@ export const GAME_ENGINES = [
     tagline: t('JavaScript и TypeScript · 2D · HTML5-игры', 'JavaScript і TypeScript · 2D · HTML5-ігри'),
     description: t('Открытый 2D-движок для браузера: сцены, спрайты, физика Arcade, звук и сборка через Vite. Игры запускаются в браузере и упаковываются как веб-приложения.', 'Відкритий 2D-рушій для браузера: сцени, спрайти, фізика Arcade, звук і збирання через Vite. Ігри запускаються в браузері й пакуються як веб-застосунки.'),
     docsUrl: 'https://docs.phaser.io/', apiUrl: 'https://docs.phaser.io/api-documentation/api-documentation', learnUrl: 'https://phaser.io/learn',
-    installNote: t('Установите Node.js, создайте проект через npm и подключите пакет phaser. Для сборки используйте Vite.', 'Встановіть Node.js, створіть проєкт через npm і підключіть пакет phaser. Для збирання використовуйте Vite.'),
+    installNote: t('Установите Node.js, создайте проект через npm и подключите пакет phaser. Для сборки используйте Vite.', 'Встановіть Node.js, створіть проєкт через npm і під’єднайте пакет phaser. Для збирання використовуйте Vite.'),
   },
   {
     id: 'pygame', name: 'Pygame', icon: 'PG', color: '#2e8b57',
